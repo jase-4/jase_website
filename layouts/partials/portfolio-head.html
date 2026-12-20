@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
 <meta name="description" content="{{ site.Data.profile.summary }}">
+{{ if hugo.IsDevelopment }}{{ partial "development-palette.html" . }}{{ end }}
 {{ $css := resources.Get "css/portfolio.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ if eq .Section "notebook" }}
