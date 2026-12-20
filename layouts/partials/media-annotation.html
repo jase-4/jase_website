@@ -1,0 +1,14 @@
+{{- $note := .note -}}
+{{- with $note.text -}}
+  {{- $placement := $note.placement | default "top-start" -}}
+  <p class="media-annotation"
+     data-annotation-placement="{{ $placement }}"
+     data-annotation-mobile="{{ $note.mobilePlacement | default $placement }}"
+     data-annotation-visibility="{{ $note.visibility | default "all" }}"
+     data-annotation-motion="{{ $note.motion | default "slide" }}"
+     {{- if isset $ "clip" }} data-clip-annotation="{{ $.clip }}"{{ end }}
+     {{- if $.hidden }} hidden{{ end }}
+     {{- if or (isset $note "opacity") (isset $note "duration") }}
+       style="{{ if isset $note "opacity" }}--media-annotation-opacity:{{ float $note.opacity }};{{ end }}{{ if isset $note "duration" }}--media-annotation-duration:{{ int $note.duration }}ms;{{ end }}"
+     {{- end }}>{{ . }}</p>
+{{- end -}}

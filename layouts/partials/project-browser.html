@@ -1,0 +1,66 @@
+{{ $projects := partial "project-list.html" .placement }}
+{{ $initial := index $projects 0 }}
+{{ range $projects }}
+  {{ if and .cover (not $initial.cover) }}{{ $initial = . }}{{ end }}
+{{ end }}
+<main id="main" class="project-browser frame" data-project-browser>
+  <div class="browser-heading">
+    <h1>{{ .page.Title }}<span>.</span></h1>
+    <p class="eyebrow">{{ .label }}</p>
+  </div>
+  <div class="browser-preview" id="project-preview">
+    {{ range $projects }}
+      <article class="preview-panel" data-preview-panel="{{ .id }}"{{ if ne .id $initial.id }} hidden{{ end }}>
+        {{ $media := . }}
+        {{ $placeholder := false }}
+        {{ if and hugo.IsServer (eq hugo.Environment "development") (not .cover) }}
+          {{ with .developmentPlaceholder }}
+            {{ with index site.Data.projects .sourceProject }}
+              {{ $media = . }}
+              {{ $placeholder = true }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        {{ with $media.cover }}
+          <div class="preview-media">
+            <img src="{{ . | relURL }}" alt="{{ $media.coverAlt }}"{{ if ne $media.cover $initial.cover }} loading="lazy"{{ end }}>
+            {{ with $media.preview }}<video muted playsinline preload="none" data-src="{{ . | relURL }}" aria-hidden="true"></video>{{ end }}
+            {{ if $placeholder }}
+              {{ $label := dict "text" (printf "Development placeholder · %s" $media.title) "opacity" 1 "motion" "fade" }}
+              {{ partial "media-annotation.html" (dict "note" $label) }}
+            {{ else }}
+              {{ with $media.previewAnnotation }}
+                {{ partial "media-annotation.html" (dict "note" .) }}
+              {{ end }}
+            {{ end }}
+          </div>
+        {{ end }}
+        <div class="preview-copy">
+          <h2>{{ .title }}</h2>
+          <p>{{ .summary }}</p>
+          <p class="project-status">{{ .status }}</p>
+          <a href="{{ .article | relURL }}">View project <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+  <ul class="project-list browser-list">
+    {{ range $projects }}
+      <li data-project-row="{{ .id }}" class="{{ if eq .id $initial.id }}is-current{{ end }}">
+        <a href="{{ .article | relURL }}">
+          <strong>{{ .title }}</strong>
+          <span class="row-summary">{{ .domain }}</span>
+          <span class="project-tech">{{ delimit .technologies " · " }}</span>
+          <span class="project-arrow" aria-hidden="true">↗</span>
+        </a>
+        <button class="preview-toggle" type="button" aria-label="Preview {{ .title }}" aria-controls="project-preview" aria-pressed="{{ eq .id $initial.id }}" hidden>
+          <span aria-hidden="true">Preview</span>
+        </button>
+      </li>
+    {{ end }}
+  </ul>
+  <div class="browser-footer">
+    <span>{{ .footer }}</span>
+    <a href="{{ .url | relURL }}">{{ .link }} <span aria-hidden="true">↗</span></a>
+  </div>
+</main>

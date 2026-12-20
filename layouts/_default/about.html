@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>{{ partial "portfolio-head.html" . }}</head>
+<body>
+  {{ partial "portfolio-header.html" . }}
+  {{ $profile := site.Data.profile }}
+  <main class="frame about-page" id="main">
+    <div class="about-intro">
+      <section aria-labelledby="about-name">
+        <p class="eyebrow">About</p>
+        <h1 id="about-name">Jase <span>Branch.</span></h1>
+        <div class="prose">{{ .Content }}</div>
+        <div class="about-links">
+          <a href="{{ "/resume.pdf" | relURL }}">Résumé ↗</a>
+          <a href="{{ $profile.github }}">GitHub ↗</a>
+          <a href="{{ $profile.linkedin }}">LinkedIn ↗</a>
+          <a href="mailto:{{ $profile.email }}">Email ↗</a>
+        </div>
+      </section>
+      <img src="{{ "/media/projects/jase-branch.webp" | relURL }}" alt="Jase Branch">
+    </div>
+    <dl class="about-details">
+      <div><dt>Based in</dt><dd>{{ $profile.location }}</dd></div>
+      <div><dt>Focus</dt><dd>Embedded software, robotics, and autonomous systems</dd></div>
+      <div><dt>Tools</dt><dd>C++, Rust, Python, PCB design, and 3D printing</dd></div>
+    </dl>
+    <div class="browser-footer">
+      <a href="mailto:{{ $profile.email }}">Get in touch ↗</a>
+      <a href="{{ "/projects/" | relURL }}">Explore projects ↗</a>
+    </div>
+  </main>
+</body>
+</html>

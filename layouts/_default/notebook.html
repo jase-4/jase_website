@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>{{ partial "portfolio-head.html" . }}</head>
+<body>
+  {{ partial "portfolio-header.html" . }}
+  <main class="frame article-page" id="main">
+    <header class="article-heading">
+      <h1>{{ .Title }}<span>.</span></h1>
+      <p class="article-lead">Engineering notes, experiments, and project updates.</p>
+    </header>
+    {{ with .Pages.ByDate.Reverse }}
+      <ul class="note-list">
+        {{ range . }}
+          <li>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }} ↗</a></h2>
+            {{ with .Description }}<p>{{ . }}</p>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <p class="empty-notes">No notebook entries yet.</p>
+    {{ end }}
+  </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{{- $projects := slice -}}
+{{- range $id, $project := site.Data.projects -}}
+  {{- if eq $project.placement $ -}}
+    {{- $projects = $projects | append (merge $project (dict "id" $id)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $projects "order" "asc") -}}

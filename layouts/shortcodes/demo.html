@@ -1,0 +1,19 @@
+{{ $source := .Get "src" }}
+{{ $url := $source | relURL }}
+{{ with .Page.Resources.GetMatch $source }}{{ $url = .RelPermalink }}{{ end }}
+<figure class="article-demo">
+  <div class="demo-media">
+    {{ with .Get "annotation" }}
+      {{ $note := dict "text" . "placement" ($.Get "annotationPlacement" | default "inline") "mobilePlacement" ($.Get "annotationMobilePlacement" | default "inline") "visibility" ($.Get "annotationVisibility" | default "all") "motion" ($.Get "annotationMotion" | default "none") }}
+      {{ if isset $.Params "annotationOpacity" }}{{ $note = merge $note (dict "opacity" ($.Get "annotationOpacity")) }}{{ end }}
+      {{ if isset $.Params "annotationDuration" }}{{ $note = merge $note (dict "duration" ($.Get "annotationDuration")) }}{{ end }}
+      {{ partial "media-annotation.html" (dict "note" $note) }}
+    {{ end }}
+    <video controls playsinline preload="none"{{ with .Get "poster" }} poster="{{ . | relURL }}"{{ end }} aria-label="{{ .Get "label" }}">
+      <source src="{{ $url }}" type="video/mp4">
+      {{ with .Get "captions" }}<track kind="captions" src="{{ . | relURL }}" srclang="en" label="English">{{ end }}
+      <a href="{{ $url }}">Open the demonstration video</a>
+    </video>
+  </div>
+  <figcaption>{{ .Get "label" }}</figcaption>
+</figure>

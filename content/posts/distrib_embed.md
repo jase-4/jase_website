@@ -1,4 +1,5 @@
 ---
+project: embedded-sensor-network
 title: "Embedded Distributed Sensor Network"
 season: "Summer 2025 - Fall 2025"
 draft: false
@@ -16,7 +17,7 @@ I built an embedded system that fuses accelerometer and gyroscope data from an *
 This setup gave me a working distributed embedded system multiple microcontrollers communicating over CAN and Wi-Fi, sharing real sensor data in real time.
 
 
-<img src="/thumbs/embed2.png" alt="System Architecture Diagram" style="width: 80%; border-radius: 12px; margin: 1.0rem 0;">
+{{< figure src="/thumbs/embed2.png" alt="Prototype network with wired development boards" caption="Prototype network with wired development boards" >}}
 
 
 ---
@@ -69,15 +70,12 @@ The system uses CAN bus (MCP2515 controllers with TJA1050 transceivers) as the c
 ---
 
 ## System Diagram
-<img src="/thumbs/embed_diagram.png" alt="System Architecture Diagram" style="width: 100%; border-radius: 12px; margin: 1.5rem 0;">
+{{< figure src="/thumbs/embed_diagram.png" alt="Data flow across the sensor, fusion and Wi-Fi nodes and server" caption="Data flow across the sensor, fusion and Wi-Fi nodes and server" >}}
 
 ---
 
 ## Demo
-<video autoplay loop muted playsinline width="100%" style="border-radius: 12px; overflow: hidden;">
-  <source src="/thumbs/embed.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+{{< demo src="/thumbs/embed.mp4" label="Distributed sensor network demonstration" annotation="An ESP32 bridges CAN data to a Python server over Wi-Fi." >}}
 
 ---
 

@@ -1,52 +1,44 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>{{ .Title }}</title>
-
-   <link rel="icon" type="image/png" href="/thumbs/logo.png">
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="/post.css">
-</head>
-
-
-
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>{{ partial "portfolio-head.html" . }}</head>
 <body>
- <nav class="side-button-group">
-      <a href="/" class="button-link">Home</a>
-       <a href="/posts/" class="button-link">Projects</a>
-    <a href="https://github.com/jase-4" target="_blank" class="button-link">GitHub</a>
-    <a href="https://www.linkedin.com/in/jase-branch/" target="_blank" class="button-link">LinkedIn</a>
-   
-     <a href="/resume.pdf" class="button-link">Resume</a>
-      
-  </nav>
-   
-  </nav>
-<div class="container">
-  <main>
-    <h1>{{ .Title }}</h1>
-   {{ if .Params.season }}
-  <p class="project-season">{{ .Params.season }}</p>
-{{ end }}
- {{ if .Params.github }}
-    <a href="{{ .Params.github }}" target="_blank" class="github-link">View on GitHub →</a>
-  {{ end }}
-    <article>{{ .Content }}</article>
-   <p class="back-link"><a href="/posts/">← Back to Projects</a></p>
+  {{ partial "portfolio-header.html" . }}
+  {{ $project := dict }}
+  {{ with .Params.project }}{{ $project = index site.Data.projects . }}{{ end }}
+  <main id="main" class="frame article-page">
+    {{ if $project }}
+      {{ $back := "/projects/" }}
+      {{ if eq $project.placement "archive" }}{{ $back = "/projects/archive/" }}{{ end }}
+      <a class="back-link" href="{{ $back | relURL }}">← {{ if eq $project.placement "archive" }}Project archive{{ else }}All projects{{ end }}</a>
+      <header class="article-heading">
+        <h1>{{ $project.title }}<span>.</span></h1>
+        <p class="article-lead">{{ $project.summary }}</p>
+        <p class="article-status">{{ $project.status }}{{ with .Params.season }} · {{ . }}{{ end }}</p>
+        <div class="article-meta">
+          {{ with $project.repository }}<a href="{{ . }}">Source code <span aria-hidden="true">↗</span></a>{{ end }}
+          <span>{{ delimit $project.technologies " · " }}</span>
+        </div>
+      </header>
+      {{ with $project.cover }}
+        <figure class="article-cover">
+          <img src="{{ . | relURL }}" alt="{{ $project.coverAlt }}">
+          <figcaption>{{ $project.coverAlt }}</figcaption>
+        </figure>
+      {{ end }}
+      {{ with $project.facts }}
+        <dl class="spec-strip">
+          {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+        </dl>
+      {{ end }}
+    {{ else }}
+      {{ if eq .Section "notebook" }}<a class="back-link" href="{{ "/notebook/" | relURL }}">← Notebook</a>{{ end }}
+      <header class="article-heading">
+        <h1>{{ .Title }}<span>.</span></h1>
+        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>{{ end }}
+        {{ with .Description }}<p class="article-lead">{{ . }}</p>{{ end }}
+      </header>
+    {{ end }}
+    {{ with .Content }}<article class="prose">{{ . }}</article>{{ end }}
   </main>
-</div>
-
-     <footer class="footer">
-    <p>Thanks for reading!</p>
-  </footer>
-
 </body>
-
-<script src="/nav-bar.js"></script>
 </html>

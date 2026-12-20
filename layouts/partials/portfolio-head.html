@@ -1,0 +1,12 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+<meta name="description" content="{{ site.Data.profile.summary }}">
+{{ $css := resources.Get "css/portfolio.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ if eq .Section "notebook" }}
+  {{ $code := resources.Get "css/notebook-code.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $code.RelPermalink }}">
+{{ end }}
+{{ $js := resources.Get "js/portfolio.js" | minify | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}"></script>

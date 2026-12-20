@@ -1,4 +1,5 @@
 ---
+project: cuda-boid-simulation
 title: "Cuda Boid Sim"
 season: "Spring 2025 - Summer 2025"
 draft: false
@@ -15,7 +16,7 @@ weight: 4
 I built a real-time Boid flocking simulation accelerated with CUDA. The system simulates thousands of agents moving according to flocking rules (separation, alignment, cohesion) and renders them in real time using instanced OpenGL.
 
 
-<img src="/thumbs/cuda_boid.png" alt="System Architecture Diagram" style="width: 70%; border-radius: 12px; margin: 1.0rem 0;">
+{{< figure src="/thumbs/cuda_boid.png" alt="GPU-rendered flock of yellow boids" caption="GPU-rendered flock of yellow boids" >}}
 
 ---
 
@@ -50,17 +51,11 @@ The CUDA version consistently maintained 35-40× higher agent counts at equivale
 
 ### GPU
 20,000 boids
-<video autoplay loop muted playsinline width="100%" style="border-radius: 12px; overflow: hidden;">
-  <source src="/thumbs/cuda_sim.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+{{< demo src="/thumbs/cuda_sim.mp4" label="GPU boid simulation" >}}
 
 ### CPU
 600 boids
-<video autoplay loop muted playsinline width="100%" style="border-radius: 12px; overflow: hidden;">
-  <source src="/thumbs/cpu_boid.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+{{< demo src="/thumbs/cpu_boid.mp4" label="CPU boid simulation" >}}
 
 ---
 
@@ -84,4 +79,4 @@ For CUDA itself probably nothing. I don't plan to continue this project. But for
 
 ## References
 
-<a href="https://vanhunteradams.com/Pico/Animal_Movement/Boids-algorithm.html" class="custom-link">Boids Algorithm Reference</a>
+[Boids Algorithm Reference](https://vanhunteradams.com/Pico/Animal_Movement/Boids-algorithm.html)

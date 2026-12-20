@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>{{ partial "portfolio-head.html" . }}</head>
+<body>
+  {{ partial "portfolio-header.html" . }}
+  {{ partial "project-browser.html" (dict "page" . "placement" "archive" "label" "Earlier projects & experiments" "footer" "Selected work" "url" "/projects/" "link" "View projects") }}
+</body>
+</html>

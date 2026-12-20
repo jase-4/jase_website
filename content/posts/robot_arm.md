@@ -1,4 +1,5 @@
 ---
+project: robotic-arm
 
 title: "4-DOF Robotic Arm"
 season: "Spring 2026"
@@ -8,7 +9,7 @@ video: "thumbs/robot.mp4"
 description: "A full-stack robotics project combining STM32 firmware, custom PCB design, and 3D-printed 4-DOF actuation"
 github: "https://github.com/jase-4/4-DOF-Robot-Arm"
 weight: 1
----------
+---
 
 
 
@@ -19,10 +20,7 @@ I designed and built a physical 4-DOF robotic arm from scratch, combining embedd
 This project was my first serious attempt at building a robotic system that could physically interact with the world. It was also my first custom PCB and one of my largest CAD projects to date.
 
 ### Demo
-<video autoplay loop muted playsinline width="100%"  style="border-radius: 12px; overflow: hidden;">>
-  <source src="/thumbs/robot.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+{{< demo src="/thumbs/robot.mp4" label="Robotic arm motion and gripper demonstration" annotation="The STM32 uses PWM and velocity limits to drive the servos." >}}
 
 
 ---
@@ -45,7 +43,7 @@ Since I already had experience with embedded development, a robotic arm felt lik
 * **CAD & Fabrication** – Designed all structural components in Fusion 360 and manufactured them with a 3D printer.
 * **Mechanical Design** – Developed a rack-and-pinion gripper and custom servo mounting system.
 
-<img src="/thumbs/robot2.jpeg" alt="System Architecture Diagram" style="width: 80%; border-radius: 12px; margin: 1.0rem 0;">
+
 
 ---
 
@@ -71,7 +69,7 @@ One memorable issue involved the racks being roughly 1 mm too short, preventing 
 
 Despite the challenges, I am very happy with how the final gripper and overall arm turned out.
 
-<img src="/thumbs/fusion.png" alt="System Architecture Diagram" style="width: 70%; border-radius: 12px; margin: 1.0rem 0;">
+{{< figure src="/thumbs/fusion.png" alt="Fusion 360 assembly of the 3D-printed arm" caption="Fusion 360 assembly of the 3D-printed arm" >}}
 
 ---
 
@@ -94,10 +92,10 @@ Fortunately, the board worked on the first revision.
 The design also gave me an opportunity to apply concepts I had been learning about electronics design, including decoupling capacitors, power distribution, and copper pours. Prior to this project, I mostly thought of PCBs as collections of traces. Learning about power planes and their role in current distribution and noise reduction was a useful introduction to more advanced PCB design concepts.
 
 
-<img src="/thumbs/schematic.png" alt="System Architecture Diagram" style="width: 33%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/layout.png" alt="System Architecture Diagram" style="width: 33%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/3Dboard.png" alt="System Architecture Diagram" style="width: 33%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/board.jpeg" alt="System Architecture Diagram" style="width: 60%; border-radius: 12px; margin: 1.0rem 0;">
+{{< figure src="/thumbs/schematic.png" alt="Electrical schematic of the servo power distribution PCB" caption="Electrical schematic of the servo power distribution PCB" >}}
+{{< figure src="/thumbs/layout.png" alt="Copper and component layout of the servo power PCB" caption="Copper and component layout of the servo power PCB" >}}
+{{< figure src="/thumbs/3Dboard.png" alt="3D render of the servo power board" caption="3D render of the servo power board" >}}
+{{< figure src="/thumbs/board.jpeg" alt="Assembled servo power distribution board" caption="Assembled servo power distribution board" >}}
 
 
 ---
@@ -138,8 +136,8 @@ The exact scope is still evolving. It may end up being a relatively straightforw
 
 
 
-<img src="/thumbs/pic1.jpeg" alt="System Architecture Diagram" style="width: 40%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/pic2.jpeg" alt="System Architecture Diagram" style="width: 50%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/pic3.jpeg" alt="System Architecture Diagram" style="width: 40%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/pic4.jpeg" alt="System Architecture Diagram" style="width: 50%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/pic5.jpeg" alt="System Architecture Diagram" style="width: 50%; border-radius: 12px; margin: 1.0rem 0;">
+{{< figure src="/thumbs/pic1.jpeg" alt="Robotic arm base with external wiring" caption="Robotic arm base with external wiring" >}}
+{{< figure src="/thumbs/pic2.jpeg" alt="Top-down view of the arm and electronics" caption="Top-down view of the arm and electronics" >}}
+{{< figure src="/thumbs/pic3.jpeg" alt="Printed base enclosure with the power board installed" caption="Printed base enclosure with the power board installed" >}}
+{{< figure src="/thumbs/pic4.jpeg" alt="Printed arm parts before assembly" caption="Printed arm parts before assembly" >}}
+{{< figure src="/thumbs/pic5.jpeg" alt="Robotic arm prototype and workbench wiring" caption="Robotic arm prototype and workbench wiring" >}}

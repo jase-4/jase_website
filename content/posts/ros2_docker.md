@@ -1,4 +1,5 @@
 ---
+project: ros2-navigation-benchmark
 title: "ROS2 Navigation Benchmark"
 season: "Fall 2025 - Winter 2025"
 draft: false
@@ -13,7 +14,7 @@ weight: 5
 
 I built a benchmarking framework for autonomous navigation using ROS2, Nav2, SLAM, and Gazebo, with a focus on reproducibility. To accomplish this, I used Docker to containerize the entire simulation stack, allowing me to run four navigation trials in parallel under consistent conditions.
 
-<img src="/thumbs/gazebo.png" alt="System Architecture Diagram" style="width: 70%; border-radius: 12px; margin: 1.0rem 0;">
+{{< figure src="/thumbs/gazebo.png" alt="Gazebo navigation test environment" caption="Gazebo navigation test environment" >}}
 
 ---
 
@@ -40,10 +41,7 @@ I built a benchmarking framework for autonomous navigation using ROS2, Nav2, SLA
 ## Demo
 
 ### 2.5x speed
-<video autoplay loop muted playsinline width="100%"  style="border-radius: 12px; overflow: hidden;">>
-  <source src="/thumbs/ros2_sped.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+{{< demo src="/thumbs/ros2_sped.mp4" label="ROS2 navigation trial at 2.5× playback speed" annotation="The Docker setup can run four simulated navigation trials in parallel." annotationOpacity="0.97" >}}
 
 ---
 
@@ -57,12 +55,12 @@ I do wish I had found this sooner, it would have paired really nicely with my dr
 
 ---
 
-<img src="/thumbs/rviz.png" alt="System Architecture Diagram" style="width: 80%; border-radius: 12px; margin: 1.0rem 0;">
+{{< figure src="/thumbs/rviz.png" alt="RViz visualization of the navigation environment" caption="RViz visualization of the navigation environment" >}}
 
 ---
 
 ## References
 
-<a href="https://docs.ros.org" class="custom-link">ROS2 Documentation</a>
-<a href="https://nav2.org" class="custom-link">Nav2 Documentation</a>
-<a href="https://clearpathrobotics.com" class="custom-link">Clearpath Robotics</a>
+[ROS2 Documentation](https://docs.ros.org)
+[Nav2 Documentation](https://nav2.org)
+[Clearpath Robotics](https://clearpathrobotics.com)

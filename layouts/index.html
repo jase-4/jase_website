@@ -1,126 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-<!-- 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&display=swap" rel="stylesheet"> -->
-
- <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
-
-   <link rel="icon" type="image/png" href="/thumbs/logo.png">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  
-  <title>Jase Branch</title>
-  <link rel="stylesheet" href="/style-home.css" />
-</head>
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>{{ partial "portfolio-head.html" . }}</head>
 <body class="home">
-
-  <!-- Top-left floating button group -->
-  <nav class="side-button-group">
-      <a href="/" class="button-link">Home</a>
-       <a href="/posts/" class="button-link">Projects</a>
-    <a href="https://github.com/jase-4" target="_blank" class="button-link">GitHub</a>
-     <a href="https://www.linkedin.com/in/jase-branch/" target="_blank" class="button-link">LinkedIn</a>
-   <a href="/resume.pdf" class="button-link">Resume</a>
-  </nav>
-    
-   
-
-  <main class="container">
-
-    <!-- Top section: About + Contact on left, Three.js placeholder on right -->
-    <div class="top-section">
-      
-      <section class="content-box about-contact-section">
-      <div class="left-column">
-        <img src="/thumbs/me2.jpg" alt="Jase Branch" class="profile-pic" />
-        <div class="contact-box">
-          <h2>Contact</h2>
-          <p>Email: <a href="mailto:jase_branch4@outlook.com">jase_branch4@outlook.com</a></p>
-           <p>LinkedIn: <a href="https://www.linkedin.com/in/jase-branch/">jase-branch</a></p>
-          <p>Based in: <b>Fort Worth, Texas</b></p>
+  {{ $profile := site.Data.profile }}
+  {{ $montage := site.Data.montage }}
+  {{ $first := index $montage 0 }}
+  {{ partial "portfolio-header.html" . }}
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading" data-montage>
+      <div class="hero-media" style="--media-position:{{ $first.position }};--media-position-mobile:{{ $first.mobilePosition | default $first.position }};--media-focal:{{ $first.focalPoint | default $first.position }};--media-focal-mobile:{{ $first.mobileFocalPoint | default $first.mobilePosition }};--media-zoom:{{ $first.zoom | default 1 }};--media-zoom-mobile:{{ $first.mobileZoom | default 1 }}">
+        <picture class="hero-poster">
+          <source media="(max-width: 640px)" srcset="{{ $first.mobilePoster | relURL }}">
+          <img src="{{ $first.poster | relURL }}" alt="{{ $first.alt }}" fetchpriority="high" width="1600" height="900">
+        </picture>
+        <video class="hero-video" muted playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="hero-shade"></div>
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <p class="location">{{ $profile.location }}</p>
+          <h1 id="hero-heading">Jase <span>Branch</span></h1>
+          <p class="role" data-titles="{{ $profile.titles | jsonify }}"><span class="sr-only">Embedded systems, flight software, robotics, and autonomous systems</span><span class="role-display" aria-hidden="true">{{ index $profile.titles 0 }}</span></p>
+          <p class="hero-summary">{{ $profile.summary }}</p>
+          <div class="hero-links">
+            <a class="primary-link" href="{{ "/projects/" | relURL }}">View projects <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="{{ $profile.github }}">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        {{ range $index, $clip := $montage }}
+          {{ with $clip.annotation }}
+            {{ partial "media-annotation.html" (dict "note" . "clip" $index "hidden" (ne $index 0)) }}
+          {{ end }}
+        {{ end }}
+        <div class="hero-footer">
+          <p class="clip-label" data-clip-label>{{ $first.label }}</p>
+          <div class="montage-controls" hidden>
+            <button type="button" data-previous aria-label="Previous clip">‹</button>
+            <div class="sequence" role="group" aria-label="Select montage clip">
+              {{ range $index, $clip := $montage }}
+                <button type="button" data-clip data-poster="{{ .poster | relURL }}" data-mobile-poster="{{ with .mobilePoster }}{{ . | relURL }}{{ end }}" data-video="{{ .video | relURL }}" data-mobile-video="{{ with .mobileVideo }}{{ . | relURL }}{{ end }}" data-alt="{{ .alt }}" data-position="{{ .position }}" data-mobile-position="{{ .mobilePosition }}" data-focal="{{ .focalPoint }}" data-mobile-focal="{{ .mobileFocalPoint }}" data-zoom="{{ .zoom | default 1 }}" data-mobile-zoom="{{ .mobileZoom | default 1 }}" aria-label="{{ .label }}" aria-pressed="{{ eq $index 0 }}"><span></span></button>
+              {{ end }}
+            </div>
+            <button type="button" data-next aria-label="Next clip">›</button>
+            <button type="button" data-play aria-label="Pause motion"><span aria-hidden="true">Ⅱ</span></button>
+          </div>
         </div>
       </div>
-
-      <div class="about-contact-text">
-  <h1>Hey, I'm Jase</h1>
-
-  <p>
-     I build <strong>embedded systems</strong>, <strong>robotics platforms</strong>, and <strong>real-time software</strong>.<br><br>
-
-   I mainly use <strong>C++</strong>, but also have additional experience in <strong>Rust</strong> and <strong>Python</strong>.<br><br>
-
-    I’ve also been expanding into <strong>hardware design</strong>, including <strong>PCB design</strong> and <strong>3D printing</strong>, as part of building full end-to-end engineering systems.<br><br>
-
-    I’m especially interested in <strong>robotics</strong>, <strong>autonomous systems</strong>, <strong>drones</strong>, and <strong>defense</strong>.
-  </p>
     </section>
-
-
-      <!-- Three.js render placeholder -->
-      <section class="content-box threejs-section">
-        <div id="three-canvas" style="height: 300px; width: 100%; ">
-         
-        </div>
-      </section>
-
-    </div>
-
-    <section class="project-section">
-  <h2 class="section-title">Featured Projects</h2>
-  <div class="masonry">
-
-     <a href="/posts/robot_arm/" class="card">
-      <div class="card-media">
-        <video class="card-video" src="/thumbs/robot.mp4" autoplay muted loop playsinline></video>
-        <img class="card-img" src="/thumbs/robot2.jpeg" alt="CUDA Boid Swarms" />
+    <section class="selected frame" aria-labelledby="selected-heading">
+      <div class="section-heading">
+        <h2 id="selected-heading">Selected work</h2>
+        <a href="{{ "/projects/" | relURL }}">Project index <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="card-text">
-        <h2>4-DOF Robotic Arm</h2>
-        <p>A full-stack robotics project combining STM32 firmware, custom PCB design, and 3D-printed 4-DOF actuation</p>
-      </div>
-    </a>
-
-    <a href="/posts/drone_sim/" class="card">
-      <div class="card-media">
-        <video class="card-video" src="/thumbs/drone_short.mp4" autoplay muted loop playsinline></video>
-        <img class="card-img" src="/thumbs/drone_sim.png" alt="Simulation Engine" />
-      </div>
-      <div class="card-text">
-        <h2>Drone Sim</h2>
-        <p>Drone simulation in C++ with Bullet physics and OpenGL rendering, integrating Ada/Python flight control and simulated sensor data</p>
-      </div>
-    </a>
-
-    <a href="/posts/distrib_embed/" class="card">
-      <div class="card-media">
-        <video class="card-video" src="/thumbs/embed3.mp4" autoplay muted loop playsinline></video>
-        <img class="card-img" src="/thumbs/embed2.png" alt="Rust Telemetry" />
-      </div>
-      <div class="card-text">
-        <h2>Embedded Distributed Sensor Network</h2>
-        <p>Distributed CAN bus network using Rust (Embassy) on ESP32 nodes and C++ (FreeRTOS) on STM32</p>
-      </div>
-    </a>
-
-   
-
-  </div>
-</section>
-
+      <ul class="project-list project-rows">
+        {{ range partial "project-list.html" "featured" }}
+          {{ $url := .article | default (printf "/projects/#%s" .id) }}
+          <li><a href="{{ $url | relURL }}">
+            <strong>{{ .title }}</strong>
+            <span class="project-tech">{{ delimit .technologies " · " }}</span>
+            <span class="project-domain">{{ .domain }}</span>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a></li>
+        {{ end }}
+      </ul>
+    </section>
   </main>
-
-  <footer class="footer">
-    <p>&copy; Thanks for reading!</p>
-  </footer>
-
-
-<script type="module" src="/three-sphere.js"></script>
-<script src="/nav-bar.js"></script>
 </body>
 </html>
