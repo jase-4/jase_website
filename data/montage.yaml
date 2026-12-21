@@ -21,7 +21,7 @@
     phrases:
       - Python sends pose and gripper commands over UART.
     placement: top-end
-    mobilePlacement: inline
+    mobilePlacement: top-end
 - label: Embedded Distributed Sensor Network
   alt: Embedded development boards connected on a bench
   poster: /media/hero/sensors.webp
@@ -40,7 +40,7 @@
   annotation:
     text: A bench prototype routes sensor readings between embedded nodes.
     placement: top-end
-    mobilePlacement: inline
+    mobilePlacement: top-end
 - label: Drone Simulation Testbed
   alt: Rendered quadcopter in the Drone Simulation Testbed
   poster: /media/hero/simulation.webp
@@ -62,7 +62,7 @@
   annotation:
     text: A virtual testbed exercises flight-control logic with simulated sensors.
     placement: top-end
-    mobilePlacement: inline
+    mobilePlacement: top-end
 - label: OpenGL Renderer
   alt: Reflective objects rendered in the OpenGL project
   poster: /media/hero/renderer.webp
@@ -79,4 +79,4 @@
   annotation:
     text: A real-time graphics experiment in dynamic lighting and shadows.
     placement: top-end
-    mobilePlacement: inline
+    mobilePlacement: top-end

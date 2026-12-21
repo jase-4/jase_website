@@ -2,7 +2,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
 <meta name="description" content="{{ site.Data.profile.summary }}">
-{{ if hugo.IsDevelopment }}{{ partial "development-palette.html" . }}{{ end }}
+{{ if hugo.IsDevelopment }}
+  {{ partial "development-palette.html" . }}
+  {{ partial "development-instrument-fonts.html" . }}
+{{ end }}
 {{ $favicon := resources.Get "icons/branch.svg" | resources.ExecuteAsTemplate "icons/branch.svg" . | fingerprint }}
 <link rel="icon" type="image/svg+xml" href="{{ $favicon.RelPermalink }}">
 {{ $css := resources.Get "css/portfolio.css" | minify | fingerprint }}

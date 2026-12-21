@@ -27,8 +27,17 @@
         <div class="hero-copy">
           <p class="location">{{ $profile.location }}</p>
           <h1 id="hero-heading"><span class="hero-first-name" data-home-name>Jase</span> <span class="hero-last-name">Branch</span></h1>
-          <p class="role" data-titles="{{ $profile.titles | jsonify }}"><span class="sr-only">{{ delimit $profile.titles ", " }}</span><span class="role-display" aria-hidden="true">{{ index $profile.titles 0 }}</span></p>
-          <p class="hero-summary">{{ $profile.heroSummary | default $profile.summary }}</p>
+          <p class="role">{{ $profile.heroSpecialization }}</p>
+          {{ with $profile.heroBuilding }}
+          <p class="hero-building" data-building="{{ . | jsonify }}">
+            <span class="building-prefix">Building</span>
+            <span class="sr-only">{{ delimit . ", " }}</span>
+            <span class="building-phrases" aria-hidden="true">
+              {{ range . }}<span class="building-measure">{{ . }}</span>{{ end }}
+              <span class="building-display">{{ index . 0 }}</span>
+            </span>
+          </p>
+          {{ end }}
           {{ with $profile.heroStack }}<p class="hero-stack">{{ delimit . " · " }}</p>{{ end }}
           <div class="hero-links">
             <a class="primary-link" href="{{ "/projects/" | relURL }}">View projects <span aria-hidden="true">→</span></a>

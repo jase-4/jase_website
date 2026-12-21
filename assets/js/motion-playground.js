@@ -1,4 +1,4 @@
-import { animateText, clearOverlay, reducedMotion } from "./motion.js";
+import { animateText, clearOverlay, reducedMotion, timeSetting } from "./motion.js";
 import { createHybridTexture, drawHybridTexture } from "./hybrid-texture.js";
 import { createFootageComparison } from "./footage-playground.js";
 
@@ -649,3 +649,17 @@ document.fonts?.ready.then(drawResting);
 setDefaults();
 syncControls();
 resize();
+
+const instrumentSelect = lab.querySelector("[data-instrument-select]");
+const instrumentSample = lab.querySelector("[data-instrument-sample]");
+instrumentSelect.value = document.documentElement.dataset.instrumentFont || "share-tech-mono";
+instrumentSelect.addEventListener("change", () => {
+  clearOverlay(instrumentSample);
+  document.documentElement.dataset.instrumentFont = instrumentSelect.value;
+  try {
+    localStorage.setItem("portfolio-instrument-font", instrumentSelect.value);
+  } catch {}
+});
+lab.querySelector("[data-instrument-replay]").addEventListener("click", () => {
+  animateText(instrumentSample, "scramble", timeSetting("--motion-title-scramble"), { accentScramble: true });
+});

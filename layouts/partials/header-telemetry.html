@@ -30,9 +30,11 @@
     <div class="telemetry-activity" data-header-activity="{{ . | jsonify }}">
       <div class="telemetry-log">
         <h2 class="telemetry-clock-label telemetry-log-heading">Development Log</h2>
-        <a class="telemetry-message"{{ with $initial.url }} href="{{ . }}"{{ end }}>
-          <span class="telemetry-long">{{ $initial.text }}</span>
-          <span class="telemetry-short">{{ $initial.short }}</span>
+        <a class="telemetry-message" title="{{ $initial.text }}"{{ with $initial.url }} href="{{ . }}"{{ end }}>
+          <span class="telemetry-window">
+            <span class="telemetry-long">{{ $initial.text }}</span>
+            <span class="telemetry-short">{{ $initial.short }}</span>
+          </span>
         </a>
       </div>
       {{ if gt (len .) 1 }}

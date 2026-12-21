@@ -1,11 +1,18 @@
 name: Jase Branch
 location: Fort Worth, TX
 summary: From digital logic to autonomous systems.
-heroSummary: I build embedded software and integrate it with physical systems.
 heroStack: [C, C++, Rust, Python, SystemVerilog]
 github: https://github.com/jase-4
 linkedin: https://www.linkedin.com/in/jase-branch/
-titles: ["Embedded Software & Robotics"]
+heroSpecialization: Embedded Systems · Flight Software · Autonomy
+heroBuilding:
+  - Unmanned aircraft systems
+  - Embedded firmware
+  - Flight software integration
+  - Real-time systems
+  - Aircraft design tools
+  - FPGA image pipelines
+  - Robotics platforms
 email: jase_branch4@outlook.com
 homeIntroduction:
   summary: >-

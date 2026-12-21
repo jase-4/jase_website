@@ -176,3 +176,18 @@
 @media (width <= 480px) {
   .lab-grade-pane figcaption { font-size: .75rem; padding-inline: var(--space-2); }
 }
+
+.lab-instrument {
+  margin-block-end: var(--space-5);
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--line);
+}
+.lab-instrument h2, .lab-instrument-sample { margin: 0 0 var(--space-2); }
+.lab-instrument-sample { margin-block: var(--space-3) 0; overflow-wrap: anywhere; }
+.lab-instrument :is(select, button) {
+  min-block-size: var(--target);
+  padding-inline: var(--space-2);
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--text);
+}

@@ -113,9 +113,9 @@ if (hero) {
   const annotations = [...hero.querySelectorAll("[data-clip-annotation]")];
   const label = hero.querySelector("[data-clip-label]");
   const play = hero.querySelector("[data-play]");
-  const role = hero.querySelector("[data-titles]");
-  const roleDisplay = role.querySelector(".role-display");
-  const titles = JSON.parse(role.dataset.titles);
+  const building = hero.querySelector("[data-building]");
+  const buildingDisplay = building?.querySelector(".building-display");
+  const interests = JSON.parse(building?.dataset.building || "[]");
   const initialLayer = hero.querySelector(".hero-media");
   const spareLayer = initialLayer.cloneNode(true);
   spareLayer.hidden = true;
@@ -134,7 +134,7 @@ if (hero) {
   let attempt = 0;
   let index = 0;
   let requested = 0;
-  let titleIndex = 0;
+  let interestIndex = 0;
   let paused = reducedMotion.matches || saveData;
   let playbackBlocked = false;
   let visible = true;
@@ -359,29 +359,31 @@ if (hero) {
     if (!event.matches) return;
     paused = true;
     endDither?.();
-    clearOverlay(roleDisplay);
-    roleDisplay.textContent = titles[0];
+    if (buildingDisplay) {
+      clearOverlay(buildingDisplay);
+      interestIndex = 0;
+      buildingDisplay.textContent = interests[0];
+    }
     syncControl();
     syncPlayback();
   });
 
-  function scheduleTitle(hold = timeSetting("--motion-title-hold")) {
-    if (hold <= 0 || titles.length < 2) return;
+  function scheduleInterest(hold = timeSetting("--motion-title-hold")) {
+    if (hold <= 0 || interests.length < 2) return;
     setTimeout(() => {
       if (paused || !visible || document.hidden || reducedMotion.matches) {
-        scheduleTitle();
+        scheduleInterest();
         return;
       }
-      titleIndex = (titleIndex + 1) % titles.length;
-      const effect = titleIndex % 2 ? "dither" : "scramble";
-      const duration = timeSetting(`--motion-title-${effect}`);
-      clearOverlay(roleDisplay);
-      roleDisplay.textContent = titles[titleIndex];
-      animateText(roleDisplay, effect, duration);
-      scheduleTitle(timeSetting("--motion-title-hold") + duration);
+      interestIndex = (interestIndex + 1) % interests.length;
+      const duration = timeSetting("--motion-title-scramble");
+      clearOverlay(buildingDisplay);
+      buildingDisplay.textContent = interests[interestIndex];
+      animateText(buildingDisplay, "scramble", duration, { accentScramble: true });
+      scheduleInterest(timeSetting("--motion-title-hold") + duration);
     }, hold);
   }
-  scheduleTitle();
+  scheduleInterest();
 
   controls.hidden = false;
   syncControl();

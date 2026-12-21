@@ -69,7 +69,7 @@ function clearOverlay(element) {
   overlays.get(element)?.();
 }
 
-function animateText(element, effect, duration) {
+function animateText(element, effect, duration, { accentScramble = false } = {}) {
   clearOverlay(element);
   if (!duration || reducedMotion.matches || document.hidden || !element.animate || element.getClientRects().length === 0) return;
   const content = element.textContent.trim();
@@ -115,19 +115,50 @@ function animateText(element, effect, duration) {
     const alphabet = Array.from(setting("--motion-alphabet"));
     const handoff = Array.from(element.closest("[data-annotation-handoff]")?.dataset.annotationHandoff || "");
     const characters = Array.from(content);
+    const fixedGlyphs = numberSetting("--motion-fixed-scramble", element)
+      ? makeScrambleCells(layer, characters)
+      : null;
     const share = Math.min(1, Math.max(0, numberSetting("--motion-scramble-share")));
     const variation = Math.min(1, Math.max(0, numberSetting("--motion-variation")));
     const resolveAt = characters.map((character) => /[\p{L}\p{N}]/u.test(character) && Math.random() < share
       ? duration * (.46 + (Math.random() - .5) * variation * .7)
       : 0);
+    const accentPositions = new Set();
+    if (accentScramble) {
+      const changing = resolveAt.flatMap((time, index) => time > 0 ? [index] : []);
+      for (const index of changing) {
+        if (Math.random() < .46) accentPositions.add(index);
+      }
+      if (!accentPositions.size && changing.length) {
+        accentPositions.add(changing[Math.floor(Math.random() * changing.length)]);
+      }
+    }
     const start = performance.now();
     const paint = () => {
       const elapsed = performance.now() - start;
-      layer.textContent = characters.map((character, index) => {
+      const glyphs = characters.map((character, index) => {
         if (elapsed >= resolveAt[index]) return character;
         if (handoff.length && elapsed < duration * .36) return handoff[index % handoff.length];
         return alphabet.length ? alphabet[Math.floor(Math.random() * alphabet.length)] : character;
-      }).join("");
+      });
+      if (fixedGlyphs) {
+        for (const [index, glyph] of fixedGlyphs) {
+          glyph.textContent = glyphs[index];
+          glyph.classList.toggle("motion-scramble-accent", elapsed < resolveAt[index] && accentPositions.has(index));
+        }
+        return;
+      }
+      if (!accentScramble) {
+        layer.textContent = glyphs.join("");
+        return;
+      }
+      layer.replaceChildren(...glyphs.map((glyph, index) => {
+        if (elapsed >= resolveAt[index] || !accentPositions.has(index)) return glyph;
+        const accent = document.createElement("span");
+        accent.className = "motion-scramble-accent";
+        accent.textContent = glyph;
+        return accent;
+      }));
     };
     element.classList.add("motion-scrambling");
     paint();
@@ -136,6 +167,35 @@ function animateText(element, effect, duration) {
   }
   if (animation) animation.finished.then(clear, clear);
   else clear();
+  return animation;
+}
+
+function makeScrambleCells(layer, characters) {
+  const glyphs = new Map();
+  let word;
+  for (const [index, character] of characters.entries()) {
+    if (/\s/u.test(character)) {
+      layer.append(character);
+      word = null;
+      continue;
+    }
+    if (!word) {
+      word = document.createElement("span");
+      word.className = "motion-scramble-word";
+      layer.append(word);
+    }
+    const cell = document.createElement("span");
+    const measure = document.createElement("span");
+    const glyph = document.createElement("span");
+    cell.className = "motion-scramble-cell";
+    measure.className = "motion-scramble-measure";
+    glyph.className = "motion-scramble-glyph";
+    measure.textContent = character;
+    cell.append(measure, glyph);
+    word.append(cell);
+    glyphs.set(index, glyph);
+  }
+  return glyphs;
 }
 
 export { animateDither, animateFrames, animateText, cancelMotionWithin, clearOverlay, numberSetting, reducedMotion, setting, timeSetting };
