@@ -21,7 +21,6 @@
   --accent-hover: color-mix(in srgb, var(--accent) 82%, white);
   --accent-wash: color-mix(in srgb, var(--accent) 7%, var(--surface));
   --accent-track: color-mix(in srgb, var(--accent) 48%, var(--recessed));
-  --accent-detail: color-mix(in srgb, var(--accent) 54%, var(--muted));
   --surface-wash: color-mix(in srgb, var(--surface) 62%, transparent);
   --media-shade-tone: color-mix(in srgb, var(--surface) 35%, var(--ink));
 
@@ -60,6 +59,8 @@
   --hero-mobile-shade-opacity: 60%;
   --hero-mobile-shade-falloff: 55%;
   --hero-mobile-shade-end: 93%;
+  --hero-type-scrim: 29%;
+  --hero-mobile-type-scrim: 20%;
   --transition: 320ms;
   --motion-easing: var(--ease);
   --motion-prominent: 1500ms;
@@ -141,8 +142,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   position: absolute; inset: 0; width: 100%; height: 100%;
 }
 .hero-visual { isolation: isolate; }
-.hero-poster img, .hero-video { width: 100%; height: 100%; object-fit: cover; object-position: var(--media-position, 60% 50%); }
+.hero-media { background: var(--ink); }
+.hero-poster img, .hero-video {
+  display: block;
+  inline-size: var(--media-frame-width, 100%);
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--media-position, 60% 50%);
+  mask-image: linear-gradient(90deg, transparent, black var(--media-edge-feather, 0%));
+}
+.hero-poster img { margin-inline-start: auto; }
 .hero-video {
+  inset-inline-start: auto;
   transform-origin: var(--media-focal, 50% 50%);
   transform: scale(var(--media-zoom, 1));
   visibility: hidden;
@@ -150,6 +161,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .hero-video.is-visible { visibility: visible; }
 .hero-shade {
   background:
+    radial-gradient(ellipse 49% 64% at 13% 46%, color-mix(in srgb, var(--ink) var(--hero-type-scrim), transparent), transparent),
     linear-gradient(
       90deg,
       color-mix(in srgb, var(--ink) var(--hero-text-shade-opacity), transparent) 0%,
@@ -172,7 +184,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .hero-first-name { margin-inline-start: -.02em; }
 .hero-last-name { margin-inline-start: -.065em; color: var(--accent); }
 .role { margin: 1.3rem 0 var(--space-2); color: var(--text); font-weight: 650; font-size: clamp(1.23rem, 1.16rem + .3vw, 1.3125rem); line-height: 1.2; letter-spacing: var(--tracking-label); text-transform: uppercase; }
-.role::before, .clip-label::before { content: ""; display: inline-block; width: .43rem; height: .43rem; margin-inline-end: .64rem; background: var(--muted); vertical-align: .11em; }
+.role::before, .clip-label::before { content: ""; display: inline-block; width: .43rem; height: .43rem; margin-inline-end: .64rem; background: var(--accent); vertical-align: .11em; }
 .role-display { display: inline-block; }
 .hero-summary { max-width: 36ch; margin: 0; font-size: var(--type-lead); color: var(--secondary); }
 .hero-links { margin-top: 1.35rem; display: flex; gap: var(--space-5); flex-wrap: wrap; align-items: center; font-size: var(--type-small); }
@@ -183,6 +195,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .hero-footer { min-height: 4.35rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .2rem .65rem; padding-block: .35rem; }
 .clip-label { font-size: var(--type-label); color: var(--secondary); margin: 0; }
 .montage-controls, .sequence { display: flex; align-items: center; }
+.montage-controls { max-inline-size: 100%; }
+.sequence { min-inline-size: 0; flex-wrap: wrap; }
 .montage-controls button {
   display: grid;
   place-items: center;
@@ -209,8 +223,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   font-size: .8rem;
 }
 .montage-controls button:is(:hover, :focus-visible) { color: var(--accent); }
+.montage-controls button:disabled { opacity: .45; cursor: default; }
 .sequence button { position: relative; display: grid; place-items: center; }
-.sequence button span { width: 74%; height: 2px; background: color-mix(in srgb, var(--muted) 65%, transparent); }
+.sequence button span {
+  inline-size: min(74%, 1.75rem);
+  block-size: 2px;
+  background: color-mix(in srgb, var(--secondary) 85%, var(--ink));
+  box-shadow: 0 1px 3px var(--recessed);
+}
 .sequence button:is(:hover, :focus-visible):not([aria-pressed="true"]) span { background: var(--secondary); }
 .sequence [aria-pressed="true"] span {
   height: 3px;
@@ -278,13 +298,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .site-nav { gap: .75rem; padding-block: .35rem; }
   .enhanced-menu .site-nav { width: 100%; padding-block: .5rem .85rem; }
   .enhanced-menu .site-nav:not(.is-open) { display: none; }
-  .hero-poster img, .hero-video { object-position: var(--media-position-mobile, 50% 32%); }
+  .hero-poster img, .hero-video {
+    inline-size: 100%;
+    object-position: var(--media-position-mobile, 50% 32%);
+    mask-image: none;
+  }
+  .sequence button { min-inline-size: clamp(2.45rem, 12.5vw, var(--target)); }
   .hero-video {
     transform-origin: var(--media-focal-mobile, 50% 50%);
     transform: scale(var(--media-zoom-mobile, 1));
   }
   .hero-shade {
     background:
+      radial-gradient(ellipse 78% 52% at 13% 59%, color-mix(in srgb, var(--ink) var(--hero-mobile-type-scrim), transparent), transparent),
       linear-gradient(
         0deg,
         var(--ink) 0%,
@@ -327,7 +353,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   width: .48rem;
   height: .48rem;
   margin-right: .65rem;
-  background: var(--muted);
+  background: var(--accent);
 }
 .browser-heading h1, .article-heading h1, .about-intro h1 {
   margin: 0;
@@ -496,7 +522,7 @@ figcaption { margin-top: .65rem; font-size: var(--type-small); color: var(--mute
   max-inline-size: min(var(--annotation-width), calc(100% - 2 * var(--annotation-inset-inline, var(--space-3))));
   margin: 0;
   padding: var(--space-2) var(--space-3);
-  border-inline-start: 2px solid var(--accent-detail);
+  border-inline-start: 2px solid var(--accent);
   background: color-mix(in srgb, var(--annotation-background) calc(clamp(0, var(--media-annotation-opacity, var(--annotation-opacity)), 1) * 100%), transparent);
   color: var(--annotation-text);
   font-size: var(--type-label);
@@ -509,7 +535,7 @@ figcaption { margin-top: .65rem; font-size: var(--type-small); color: var(--mute
   .media-annotation[data-annotation-placement="top-end"] {
     inset-inline: auto var(--annotation-inset-inline, var(--space-3));
     border-inline-start: 0;
-    border-inline-end: 2px solid var(--accent-detail);
+    border-inline-end: 2px solid var(--accent);
     text-align: end;
   }
   .media-annotation[data-annotation-placement="inline"] { position: relative; inset: auto; }
@@ -519,7 +545,7 @@ figcaption { margin-top: .65rem; font-size: var(--type-small); color: var(--mute
   .media-annotation[data-annotation-mobile="top-end"] {
     inset-inline: auto var(--annotation-inset-inline, var(--space-3));
     border-inline-start: 0;
-    border-inline-end: 2px solid var(--accent-detail);
+    border-inline-end: 2px solid var(--accent);
     text-align: end;
   }
   .media-annotation[data-annotation-mobile="inline"] { position: relative; inset: auto; }

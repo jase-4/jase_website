@@ -1,0 +1,7 @@
+{{- $clips := slice -}}
+{{- range site.Data.montage -}}
+  {{- if or (not (isset . "enabled")) .enabled -}}
+    {{- $clips = $clips | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $clips -}}

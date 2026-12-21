@@ -178,7 +178,9 @@ if (hero) {
       focal: clip.focal || clip.position,
       "focal-mobile": clip.mobileFocal || clip.mobilePosition || clip.focal || clip.position,
       zoom: clip.zoom,
-      "zoom-mobile": clip.mobileZoom
+      "zoom-mobile": clip.mobileZoom,
+      "frame-width": clip.frameWidth,
+      "edge-feather": clip.edgeFeather
     };
     for (const [name, value] of Object.entries(positions)) layer.element.style.setProperty(`--media-${name}`, value);
     layer.mobilePoster.srcset = clip.mobilePoster || clip.poster;
@@ -309,7 +311,7 @@ if (hero) {
       const video = layer.video;
       if (layer !== active) return;
       updateProgress(video, index);
-      if (pending || !canPlay() || reducedMotion.matches) return;
+      if (buttons.length < 2 || pending || !canPlay() || reducedMotion.matches) return;
       const limit = advanceAt(index, video);
       if (limit > 0 && video.currentTime >= limit) select(index + 1);
     });
@@ -318,7 +320,8 @@ if (hero) {
       if (reducedMotion.matches) {
         paused = true;
         syncControl();
-      } else select(index + 1);
+      } else if (buttons.length < 2) syncPlayback();
+      else select(index + 1);
     });
     layer.video.addEventListener("error", () => layer.video.classList.remove("is-visible"));
   }

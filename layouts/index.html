@@ -3,15 +3,17 @@
 <head>{{ partial "portfolio-head.html" . }}</head>
 <body class="home">
   {{ $profile := site.Data.profile }}
-  {{ $montage := site.Data.montage }}
-  {{ $first := index $montage 0 }}
+  {{ $montage := partial "montage-clips.html" . }}
+  {{ $first := dict }}
+  {{ with $montage }}{{ $first = index . 0 }}{{ end }}
   {{ $look := site.Data.montageLook }}
   {{ $firstLook := merge $look ($first.look | default dict) }}
   {{ partial "portfolio-header.html" . }}
   <main id="main">
-    <section class="hero" aria-labelledby="hero-heading" data-montage data-footage-look="{{ $look | jsonify }}">
+    <section class="hero" aria-labelledby="hero-heading"{{ with $first }} data-montage{{ end }} data-footage-look="{{ $look | jsonify }}">
+      {{ with $first }}
       <div class="hero-visual">
-        <div class="hero-media footage-look"{{ if $firstLook.grade }} data-footage-grade{{ end }}{{ if $firstLook.texture }} data-footage-texture{{ end }} style="{{ partial "footage-look-style.html" $firstLook | safeCSS }}--media-position:{{ $first.position }};--media-position-mobile:{{ $first.mobilePosition | default $first.position }};--media-focal:{{ $first.focalPoint | default $first.position }};--media-focal-mobile:{{ $first.mobileFocalPoint | default $first.mobilePosition }};--media-zoom:{{ $first.zoom | default 1 }};--media-zoom-mobile:{{ $first.mobileZoom | default 1 }}">
+        <div class="hero-media footage-look"{{ if $firstLook.grade }} data-footage-grade{{ end }}{{ if $firstLook.texture }} data-footage-texture{{ end }} style="{{ partial "footage-look-style.html" $firstLook | safeCSS }}--media-position:{{ $first.position }};--media-position-mobile:{{ $first.mobilePosition | default $first.position }};--media-focal:{{ $first.focalPoint | default $first.position }};--media-focal-mobile:{{ $first.mobileFocalPoint | default $first.mobilePosition }};--media-zoom:{{ $first.zoom | default 1 }};--media-zoom-mobile:{{ $first.mobileZoom | default 1 }};--media-frame-width:{{ $first.frameWidth | default "100%" }};--media-edge-feather:{{ $first.edgeFeather | default "0%" }}">
           <picture class="hero-poster">
             <source media="(max-width: 640px)" srcset="{{ $first.mobilePoster | relURL }}">
             <img class="footage-source" src="{{ $first.poster | relURL }}" alt="{{ $first.alt }}" fetchpriority="high" width="1600" height="900">
@@ -20,11 +22,12 @@
         </div>
       </div>
       <div class="hero-shade"></div>
+      {{ end }}
       <div class="frame hero-inner">
         <div class="hero-copy">
           <p class="location">{{ $profile.location }}</p>
           <h1 id="hero-heading"><span class="hero-first-name">Jase</span> <span class="hero-last-name">Branch</span></h1>
-          <p class="role" data-titles="{{ $profile.titles | jsonify }}"><span class="sr-only">Embedded systems, flight software, robotics, and autonomous systems</span><span class="role-display" aria-hidden="true">{{ index $profile.titles 0 }}</span></p>
+          <p class="role" data-titles="{{ $profile.titles | jsonify }}"><span class="sr-only">{{ delimit $profile.titles ", " }}</span><span class="role-display" aria-hidden="true">{{ index $profile.titles 0 }}</span></p>
           <p class="hero-summary">{{ $profile.summary }}</p>
           <div class="hero-links">
             <a class="primary-link" href="{{ "/projects/" | relURL }}">View projects <span aria-hidden="true">↘</span></a>
@@ -38,19 +41,21 @@
             {{ end }}
           {{ end }}
         </div>
+        {{ with $first }}
         <div class="hero-footer">
           <p class="clip-label"><span data-clip-label>{{ $first.label }}</span></p>
           <div class="montage-controls" hidden>
-            <button type="button" data-previous aria-label="Previous clip"></button>
+            <button type="button" data-previous{{ if lt (len $montage) 2 }} disabled{{ end }} aria-label="Previous clip"></button>
             <div class="sequence" role="group" aria-label="Select montage clip">
               {{ range $index, $clip := $montage }}
-                <button type="button" data-clip{{ with .look }} data-footage-look="{{ . | jsonify }}"{{ end }} data-poster="{{ .poster | relURL }}" data-mobile-poster="{{ with .mobilePoster }}{{ . | relURL }}{{ end }}" data-video="{{ .video | relURL }}"{{ with .playbackDuration }} data-playback-duration="{{ . }}"{{ end }}{{ if isset . "transitionDuration" }} data-transition-duration="{{ .transitionDuration }}"{{ end }} data-mobile-video="{{ with .mobileVideo }}{{ . | relURL }}{{ end }}" data-alt="{{ .alt }}" data-position="{{ .position }}" data-mobile-position="{{ .mobilePosition }}" data-focal="{{ .focalPoint }}" data-mobile-focal="{{ .mobileFocalPoint }}" data-zoom="{{ .zoom | default 1 }}" data-mobile-zoom="{{ .mobileZoom | default 1 }}" aria-label="{{ .label }}" aria-pressed="{{ eq $index 0 }}"><span></span></button>
+                <button type="button" data-clip{{ with .look }} data-footage-look="{{ . | jsonify }}"{{ end }} data-poster="{{ .poster | relURL }}" data-mobile-poster="{{ with .mobilePoster }}{{ . | relURL }}{{ end }}" data-video="{{ .video | relURL }}"{{ with .playbackDuration }} data-playback-duration="{{ . }}"{{ end }}{{ if isset . "transitionDuration" }} data-transition-duration="{{ .transitionDuration }}"{{ end }} data-mobile-video="{{ with .mobileVideo }}{{ . | relURL }}{{ end }}" data-alt="{{ .alt }}" data-position="{{ .position }}" data-frame-width="{{ .frameWidth | default "100%" }}" data-edge-feather="{{ .edgeFeather | default "0%" }}" data-mobile-position="{{ .mobilePosition }}" data-focal="{{ .focalPoint }}" data-mobile-focal="{{ .mobileFocalPoint }}" data-zoom="{{ .zoom | default 1 }}" data-mobile-zoom="{{ .mobileZoom | default 1 }}" aria-label="{{ .label }}" aria-pressed="{{ eq $index 0 }}"><span></span></button>
               {{ end }}
             </div>
-            <button type="button" data-next aria-label="Next clip"></button>
+            <button type="button" data-next{{ if lt (len $montage) 2 }} disabled{{ end }} aria-label="Next clip"></button>
             <button type="button" data-play aria-label="Pause homepage motion"><span aria-hidden="true">Ⅱ</span></button>
           </div>
         </div>
+        {{ end }}
       </div>
     </section>
     <section class="selected frame" aria-labelledby="selected-heading">

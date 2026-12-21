@@ -95,3 +95,9 @@ Set the homepage defaults in `data/montageLook.yaml`. A clip's `look` map in `da
 - `texture` enables static scanlines and grain, with separate `scanlineOpacity` and `noiseOpacity` values. Either value can be zero.
 - `distortion` enables a single local horizontal shift during a dither transition. Adjust `distortionStrength` as a fraction of frame width, `distortionEvery` as a cadence across eligible transitions, and `distortionDuration` in milliseconds. Reduced motion skips the signal patch.
 - In the development playground, choose **Montage grade and signal texture**. Choose a clip to load its current settings, then adjust the right-hand copy. The source at left is untreated. **Replay** plays both clips once and shows the transition effect if enabled. **Reset** restores the selected clip's settings without editing its YAML.
+
+## Homepage clip ordering and framing
+
+The first enabled entry in `data/montage.yaml` opens the homepage. Reorder the list to change playback order, or add `enabled: false` to skip a clip. The project records and archive listing are independent of this list.
+
+Set `position`, `focalPoint`, and `zoom` for desktop and their `mobile` counterparts for the phone crop. For footage that benefits from a narrower desktop presentation, `frameWidth` places the frame along the right edge and `edgeFeather` softens the transition into the hero background. Update `poster` and `video` to replace footage and optionally supply dedicated mobile assets.

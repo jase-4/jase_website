@@ -111,7 +111,7 @@
           <div data-grade-controls hidden>
             <label for="lab-grade-clip">Montage clip</label>
             <select id="lab-grade-clip" name="gradeClip">
-              {{ range $index, $clip := site.Data.montage }}
+              {{ range $index, $clip := (partial "montage-clips.html" . | default site.Data.montage) }}
                 <option value="{{ $index }}" data-poster="{{ .poster | relURL }}" data-video="{{ .video | relURL }}" data-mobile-poster="{{ with .mobilePoster }}{{ . | relURL }}{{ end }}" data-mobile-video="{{ with .mobileVideo }}{{ . | relURL }}{{ end }}" data-position="{{ .position }}" data-mobile-position="{{ .mobilePosition }}" data-footage-look="{{ .look | default dict | jsonify }}">{{ .label }}</option>
               {{ end }}
             </select>
