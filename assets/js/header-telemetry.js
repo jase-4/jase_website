@@ -1,23 +1,21 @@
 import { animateText, reducedMotion, timeSetting } from "./motion.js";
 
 export function mountHeaderTelemetry(header) {
-  const desktop = matchMedia("(min-width: 961px)");
   const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const makeClock = (timeZone, seconds) => new Intl.DateTimeFormat("en-US", {
-    hour: "2-digit", minute: "2-digit", second: seconds ? "2-digit" : undefined,
-    hourCycle: "h23", timeZone, timeZoneName: seconds ? "short" : undefined
+  const makeClock = (timeZone) => new Intl.DateTimeFormat("en-US", {
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hourCycle: "h23", timeZone, timeZoneName: "short"
   });
   const clocks = [
     {
       time: header.querySelector("[data-fort-worth]"),
       label: header.querySelector("[data-fort-worth-zone]"),
-      desktop: makeClock("America/Chicago", true),
-      compact: makeClock("America/Chicago", false)
+      format: makeClock("America/Chicago")
     },
     {
       time: header.querySelector("[data-local-time]"),
       label: header.querySelector("[data-local-zone]"),
-      desktop: makeClock(localZone, true)
+      format: makeClock(localZone)
     }
   ];
   if (localZone) clocks[1].label.title = localZone.replaceAll("_", " ");
@@ -27,18 +25,14 @@ export function mountHeaderTelemetry(header) {
   function updateClocks() {
     const now = new Date();
     for (const clock of clocks) {
-      const formatter = desktop.matches ? clock.desktop : clock.compact;
-      if (!formatter) continue;
-
-      const parts = formatter.formatToParts(now);
+      const parts = clock.format.formatToParts(now);
       const abbreviation = parts.find(({ type }) => type === "timeZoneName")?.value || "";
       const digits = parts.filter(({ type }) => type !== "timeZoneName").map(({ value }) => value).join("").trim();
       clock.time.dateTime = now.toISOString();
       if (clock.time.textContent !== digits) clock.time.textContent = digits;
       if (clock.label.textContent !== abbreviation) clock.label.textContent = abbreviation;
     }
-    const interval = desktop.matches ? 1000 : 60000;
-    clockTimer = setTimeout(updateClocks, interval - now.getTime() % interval);
+    clockTimer = setTimeout(updateClocks, 1000 - now.getTime() % 1000);
   }
 
   const activity = header.querySelector("[data-header-activity]");
@@ -50,7 +44,6 @@ export function mountHeaderTelemetry(header) {
     if (!document.hidden) updateClocks();
   }
 
-  desktop.addEventListener("change", syncVisibility);
   document.addEventListener("visibilitychange", syncVisibility);
   syncVisibility();
 }
