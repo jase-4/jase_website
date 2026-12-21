@@ -1,7 +1,13 @@
+import {
+  animateDither, animateFrames, animateText, cancelMotionWithin, clearOverlay,
+  reducedMotion, timeSetting
+} from "./motion.js";
+import { mountProjectRowTexture } from "./project-row-texture.js";
+import { applyFootageLook, duringSignalTransition, footageLook } from "./footage-look.js";
+
 const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".site-nav");
 const mobile = matchMedia("(max-width: 640px)");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 if (menu && nav) {
   const setMenu = (open) => {
@@ -25,117 +31,352 @@ if (menu && nav) {
   });
 }
 
+const saveData = navigator.connection?.saveData === true;
+
+function annotationEffect(note) {
+  const text = note.querySelector(".annotation-text");
+  animateText(text, note.dataset.annotationMotion, timeSetting("--annotation-effect-duration", note));
+}
+
+const annotationStates = new Map();
+
+function resetAnnotation(note, animate = false) {
+  const state = annotationStates.get(note);
+  if (state) {
+    clearOverlay(state.text);
+    state.text.textContent = state.phrases[0];
+    state.index = 0;
+    state.since = null;
+  }
+  if (animate) annotationEffect(note);
+}
+
+for (const note of document.querySelectorAll("[data-annotation-phrases]")) {
+  const text = note.querySelector(".annotation-text");
+  const phrases = [text.textContent, ...JSON.parse(note.dataset.annotationPhrases)]
+    .map((phrase) => phrase.trim()).filter(Boolean);
+  if (phrases.length < 2) continue;
+  annotationStates.set(note, { text, phrases, index: 0, since: null, visible: false });
+}
+
+if (annotationStates.size) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const state = annotationStates.get(entry.target);
+      state.visible = entry.isIntersecting && entry.intersectionRatio >= .6;
+      if (!state.visible) state.since = null;
+    }
+  }, { threshold: .6 });
+  annotationStates.forEach((_, note) => observer.observe(note));
+
+  setInterval(() => {
+    const now = performance.now();
+    for (const [note, state] of annotationStates) {
+      const media = note.closest(".demo-media, .hero");
+      const video = media?.querySelector(".hero-media:not([aria-hidden='true']) video, .demo-media video");
+      if (reducedMotion.matches || document.hidden || !state.visible || note.closest("[hidden], [inert]") || (media && (!video || video.paused))) {
+        state.since = null;
+        continue;
+      }
+      // One pass per selection or demo playback keeps the final phrase readable.
+      if (state.index >= state.phrases.length - 1) continue;
+      state.since ??= now;
+      const hold = Number(note.dataset.annotationHold) || timeSetting("--annotation-hold", note);
+      if (now - state.since < hold) continue;
+      state.since = now;
+      clearOverlay(state.text);
+      state.text.textContent = state.phrases[++state.index];
+      annotationEffect(note);
+    }
+  }, 250);
+  for (const video of document.querySelectorAll(".demo-media video")) {
+    video.addEventListener("ended", () => {
+      const note = video.parentElement.querySelector(".media-annotation");
+      if (note) resetAnnotation(note);
+    });
+  }
+}
+
 const hero = document.querySelector("[data-montage]");
 if (hero) {
   const controls = hero.querySelector(".montage-controls");
   const buttons = [...hero.querySelectorAll("[data-clip]")];
-  const media = hero.querySelector(".hero-media");
-  const video = hero.querySelector("video");
-  const picture = hero.querySelector("picture");
-  const poster = picture.querySelector("img");
-  const mobilePoster = picture.querySelector("source");
+  const sharedLook = JSON.parse(hero.dataset.footageLook || "{}");
+  const looks = buttons.map((button) => footageLook(sharedLook, JSON.parse(button.dataset.footageLook || "{}")));
+  let signalSequence = 0;
+  const annotations = [...hero.querySelectorAll("[data-clip-annotation]")];
   const label = hero.querySelector("[data-clip-label]");
-  const annotations = hero.querySelectorAll("[data-clip-annotation]");
   const play = hero.querySelector("[data-play]");
   const role = hero.querySelector("[data-titles]");
   const roleDisplay = role.querySelector(".role-display");
   const titles = JSON.parse(role.dataset.titles);
-  const saveData = navigator.connection?.saveData;
+  const initialLayer = hero.querySelector(".hero-media");
+  const spareLayer = initialLayer.cloneNode(true);
+  spareLayer.hidden = true;
+  spareLayer.setAttribute("aria-hidden", "true");
+  initialLayer.after(spareLayer);
+
+  const layers = [initialLayer, spareLayer].map((element) => ({
+    element,
+    video: element.querySelector("video"),
+    poster: element.querySelector("img"),
+    mobilePoster: element.querySelector("source")
+  }));
+  let active = layers[0];
+  let pending = null;
+  let endDither = null;
+  let attempt = 0;
   let index = 0;
+  let requested = 0;
   let titleIndex = 0;
-  let paused = reducedMotion.matches || saveData === true;
+  let paused = reducedMotion.matches || saveData;
+  let playbackBlocked = false;
   let visible = true;
+  applyFootageLook(active.element, looks[0]);
 
-  const syncControl = () => {
-    play.setAttribute("aria-label", paused ? "Play montage" : "Pause motion");
+  const canPlay = () => !paused && !playbackBlocked && visible && !document.hidden;
+
+  function syncControl() {
+    play.setAttribute("aria-label", paused ? "Play homepage motion" : "Pause homepage motion");
     play.firstElementChild.textContent = paused ? "▶" : "Ⅱ";
-  };
+  }
 
-  const startVideo = () => {
-    if (paused || !visible || document.hidden) return;
-    const clip = buttons[index].dataset;
+  function stopLayer(layer) {
+    layer.video.pause();
+    layer.video.classList.remove("is-visible");
+    if (layer.video.hasAttribute("src")) {
+      layer.video.removeAttribute("src");
+      layer.video.load();
+    }
+    layer.element.hidden = true;
+    layer.element.setAttribute("aria-hidden", "true");
+  }
+
+  async function startVideo(layer, clip) {
+    if (!canPlay()) return false;
     const source = mobile.matches && clip.mobileVideo ? clip.mobileVideo : clip.video;
-    if (video.getAttribute("src") !== source) video.src = source;
-    video.play().catch((error) => {
-      if (error.name === "AbortError") return;
-      video.classList.remove("is-visible");
-      paused = true;
-      syncControl();
-    });
-  };
+    if (!source) return false;
+    if (layer.video.getAttribute("src") !== source) {
+      layer.video.classList.remove("is-visible");
+      layer.video.src = source;
+    }
+    try {
+      await layer.video.play();
+      return true;
+    } catch (error) {
+      if (error.name !== "AbortError" && layer === active && canPlay()) {
+        playbackBlocked = true;
+      }
+      return false;
+    }
+  }
 
-  const select = (next) => {
-    index = (next + buttons.length) % buttons.length;
-    const active = buttons[index];
-    const clip = active.dataset;
-    controls.style.removeProperty("--clip-progress");
-    video.pause();
-    video.classList.remove("is-visible");
-    media.style.setProperty("--media-position", clip.position);
-    media.style.setProperty("--media-position-mobile", clip.mobilePosition || clip.position);
-    media.style.setProperty("--media-focal", clip.focal || clip.position);
-    media.style.setProperty("--media-focal-mobile", clip.mobileFocal || clip.mobilePosition || clip.focal || clip.position);
-    media.style.setProperty("--media-zoom", clip.zoom);
-    media.style.setProperty("--media-zoom-mobile", clip.mobileZoom);
-    mobilePoster.srcset = clip.mobilePoster || clip.poster;
-    poster.src = clip.poster;
-    poster.alt = clip.alt;
-    label.textContent = active.getAttribute("aria-label");
+  function setFraming(layer, clip) {
+    const positions = {
+      position: clip.position,
+      "position-mobile": clip.mobilePosition || clip.position,
+      focal: clip.focal || clip.position,
+      "focal-mobile": clip.mobileFocal || clip.mobilePosition || clip.focal || clip.position,
+      zoom: clip.zoom,
+      "zoom-mobile": clip.mobileZoom
+    };
+    for (const [name, value] of Object.entries(positions)) layer.element.style.setProperty(`--media-${name}`, value);
+    layer.mobilePoster.srcset = clip.mobilePoster || clip.poster;
+    layer.poster.src = clip.poster;
+    layer.poster.alt = clip.alt;
+  }
+
+  function transitionLength(position) {
+    const override = buttons[position].dataset.transitionDuration;
+    return override === undefined
+      ? timeSetting("--motion-montage-text")
+      : Math.max(0, Number(override) || 0);
+  }
+
+  function advanceAt(position, video) {
+    const duration = video.duration;
+    if (!Number.isFinite(duration) || duration <= 0) return 0;
+    if (reducedMotion.matches) return duration;
+    const tail = timeSetting("--motion-media-wait") / 1000;
+    const lastStart = Math.max(duration * .25, duration - tail);
+    const requestedDuration = Number(buttons[position].dataset.playbackDuration);
+    return requestedDuration > 0 ? Math.min(lastStart, requestedDuration) : lastStart;
+  }
+
+  function updateProgress(video, position) {
+    const limit = advanceAt(position, video);
+    const fraction = limit > 0 ? Math.min(1, video.currentTime / limit) : 0;
+    controls.style.setProperty("--clip-progress", `${fraction * 100}%`);
+  }
+
+  function updateCaption() {
+    clearOverlay(label);
+    label.textContent = buttons[index].getAttribute("aria-label");
+    const duration = visible ? transitionLength(index) : 0;
+    let currentNote;
     for (const note of annotations) {
       note.hidden = Number(note.dataset.clipAnnotation) !== index;
+      if (note.hidden) cancelMotionWithin(note);
+      else {
+        currentNote = note;
+        resetAnnotation(note);
+      }
     }
-    buttons.forEach((button) => button.setAttribute("aria-pressed", String(button === active)));
-    startVideo();
-  };
+    buttons.forEach((button, position) => button.setAttribute("aria-pressed", String(position === index)));
+    updateProgress(active.video, index);
 
-  video.addEventListener("playing", () => video.classList.add("is-visible"));
-  video.addEventListener("timeupdate", () => {
-    if (video.paused || !Number.isFinite(video.duration) || video.duration <= 0) return;
-    controls.style.setProperty("--clip-progress", `${(video.currentTime / video.duration) * 100}%`);
-  });
-  video.addEventListener("ended", () => select(index + 1));
-  video.addEventListener("error", () => video.classList.remove("is-visible"));
-  buttons.forEach((button, next) => button.addEventListener("click", () => select(next)));
-  hero.querySelector("[data-previous]").addEventListener("click", () => select(index - 1));
-  hero.querySelector("[data-next]").addEventListener("click", () => select(index + 1));
+    // Both effects start in the same frame as the cut and leave the text readable.
+    animateText(label, "scramble", duration);
+    if (currentNote) {
+      animateText(currentNote.querySelector(".annotation-text"), currentNote.dataset.annotationMotion, duration);
+    }
+  }
+
+  async function select(next, { manual = false } = {}) {
+    const nextIndex = (next + buttons.length) % buttons.length;
+    requested = nextIndex;
+    const currentAttempt = ++attempt;
+    endDither?.();
+    if (pending) stopLayer(pending);
+    pending = null;
+    if (manual) playbackBlocked = false;
+    if (nextIndex === index) {
+      if (manual || active.video.ended) startVideo(active, buttons[index].dataset);
+      return;
+    }
+    if (reducedMotion.matches) {
+      paused = true;
+      active.video.pause();
+      syncControl();
+    }
+
+    const incoming = layers.find((layer) => layer !== active);
+    const clip = buttons[nextIndex].dataset;
+    pending = incoming;
+    setFraming(incoming, clip);
+    applyFootageLook(incoming.element, looks[nextIndex]);
+    const posterReady = incoming.poster.decode().then(() => true, () => false);
+    const playing = startVideo(incoming, clip);
+    const videoReady = await Promise.race([
+      playing,
+      new Promise((resolve) => setTimeout(() => resolve(false), timeSetting("--motion-media-wait")))
+    ]);
+    const ready = videoReady || await posterReady;
+    if (currentAttempt !== attempt) return;
+    if (!ready) {
+      stopLayer(incoming);
+      pending = null;
+      requested = index;
+      playbackBlocked = true;
+      return;
+    }
+
+    const previous = active;
+    active = incoming;
+    pending = null;
+    active.element.hidden = false;
+    active.element.removeAttribute("aria-hidden");
+    index = nextIndex;
+    active.element.style.zIndex = "1";
+    previous.element.setAttribute("aria-hidden", "true");
+    const incomingLayer = active;
+    const duration = transitionLength(index);
+    const transition = visible ? animateDither(active.element, duration) : null;
+    const cancelSignal = transition && looks[index].distortion
+      ? duringSignalTransition(active.element, looks[index], duration, ++signalSequence)
+      : () => {};
+    const finish = () => {
+      if (endDither !== finish) return;
+      endDither = null;
+      transition?.cancel();
+      cancelSignal();
+      stopLayer(previous);
+      incomingLayer.element.style.removeProperty("z-index");
+    };
+    endDither = finish;
+    if (transition) transition.finished.then(finish, finish);
+    else finish();
+    updateCaption();
+    if (canPlay() && active.video.paused) startVideo(active, clip);
+  }
+
+  for (const layer of layers) {
+    layer.video.addEventListener("playing", () => {
+      if ((layer === pending || layer === active) && canPlay()) layer.video.classList.add("is-visible");
+      else layer.video.pause();
+    });
+    layer.video.addEventListener("timeupdate", () => {
+      const video = layer.video;
+      if (layer !== active) return;
+      updateProgress(video, index);
+      if (pending || !canPlay() || reducedMotion.matches) return;
+      const limit = advanceAt(index, video);
+      if (limit > 0 && video.currentTime >= limit) select(index + 1);
+    });
+    layer.video.addEventListener("ended", () => {
+      if (layer !== active || pending || !canPlay()) return;
+      if (reducedMotion.matches) {
+        paused = true;
+        syncControl();
+      } else select(index + 1);
+    });
+    layer.video.addEventListener("error", () => layer.video.classList.remove("is-visible"));
+  }
+
+  buttons.forEach((button, position) => button.addEventListener("click", () => select(position, { manual: true })));
+  hero.querySelector("[data-previous]").addEventListener("click", () => select(requested - 1, { manual: true }));
+  hero.querySelector("[data-next]").addEventListener("click", () => select(requested + 1, { manual: true }));
+
+  function syncPlayback() {
+    if (!canPlay()) layers.forEach((layer) => layer.video.pause());
+    else startVideo(active, buttons[index].dataset);
+  }
+
   play.addEventListener("click", () => {
     paused = !paused;
+    if (!paused) playbackBlocked = false;
     syncControl();
-    if (paused) video.pause();
-    else startVideo();
+    syncPlayback();
   });
 
-  const syncVisibility = () => {
-    if (!visible || document.hidden) video.pause();
-    else startVideo();
-  };
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    syncVisibility();
+    syncPlayback();
   });
   observer.observe(hero);
-  document.addEventListener("visibilitychange", syncVisibility);
-  mobile.addEventListener("change", () => select(index));
+  document.addEventListener("visibilitychange", syncPlayback);
+  mobile.addEventListener("change", () => syncPlayback());
   reducedMotion.addEventListener("change", (event) => {
     if (!event.matches) return;
     paused = true;
+    endDither?.();
+    clearOverlay(roleDisplay);
     roleDisplay.textContent = titles[0];
     syncControl();
-    select(index);
+    syncPlayback();
   });
 
-  roleDisplay.addEventListener("animationend", () => roleDisplay.classList.remove("is-changing"));
-
-  setInterval(() => {
-    if (paused || !visible || document.hidden || reducedMotion.matches) return;
-    titleIndex = (titleIndex + 1) % titles.length;
-    roleDisplay.textContent = titles[titleIndex];
-    roleDisplay.classList.add("is-changing");
-  }, 6200);
+  function scheduleTitle(hold = timeSetting("--motion-title-hold")) {
+    if (hold <= 0 || titles.length < 2) return;
+    setTimeout(() => {
+      if (paused || !visible || document.hidden || reducedMotion.matches) {
+        scheduleTitle();
+        return;
+      }
+      titleIndex = (titleIndex + 1) % titles.length;
+      const effect = titleIndex % 2 ? "dither" : "scramble";
+      const duration = timeSetting(`--motion-title-${effect}`);
+      clearOverlay(roleDisplay);
+      roleDisplay.textContent = titles[titleIndex];
+      animateText(roleDisplay, effect, duration);
+      scheduleTitle(timeSetting("--motion-title-hold") + duration);
+    }, hold);
+  }
+  scheduleTitle();
 
   controls.hidden = false;
   syncControl();
-  startVideo();
+  syncPlayback();
 }
 
 const projectBrowser = document.querySelector("[data-project-browser]");
@@ -144,39 +385,85 @@ if (projectBrowser) {
   const panels = [...projectBrowser.querySelectorAll("[data-preview-panel]")];
   const supportsHover = matchMedia("(hover: hover) and (pointer: fine) and (width > 840px)");
   let active = panels.find((panel) => !panel.hidden);
+  let outgoing = null;
+  let mediaTransition = null;
+  let leaveTimer;
 
-  const stopPreview = () => {
-    const video = active.querySelector("video");
-    if (!video) return;
-    video.pause();
-    video.classList.remove("is-visible");
-  };
+  function stopVideo(panel) {
+    const video = panel.querySelector("video");
+    video?.pause();
+    video?.classList.remove("is-visible");
+  }
 
-  const show = (row, play) => {
+  function finishOutgoing() {
+    mediaTransition?.cancel();
+    mediaTransition = null;
+    if (!outgoing) return;
+    stopVideo(outgoing);
+    outgoing.hidden = true;
+    outgoing.classList.remove("is-outgoing");
+    outgoing.inert = false;
+    outgoing = null;
+  }
+
+  function animatePreview(panel) {
+    const heading = panel.querySelector("h2");
+    animateText(heading, "dither", timeSetting("--motion-prominent"));
+    const note = panel.querySelector(".media-annotation");
+    if (note) resetAnnotation(note, true);
+    const support = panel.querySelectorAll(".preview-copy p, .preview-copy a");
+    support.forEach((element, position) => {
+      animateFrames(element, [
+        { transform: "translateY(var(--motion-reveal-distance))" },
+        { transform: "none" }
+      ], { duration: timeSetting("--motion-supporting"), delay: position * timeSetting("--motion-stagger") });
+    });
+  }
+
+  function show(row, play) {
+    clearTimeout(leaveTimer);
     const panel = panels.find((item) => item.dataset.previewPanel === row.dataset.projectRow);
     if (panel !== active) {
-      stopPreview();
-      active.hidden = true;
+      finishOutgoing();
+      cancelMotionWithin(active);
+      outgoing = active;
+      outgoing.inert = true;
+      outgoing.classList.add("is-outgoing");
       panel.hidden = false;
       active = panel;
+
+      const media = panel.querySelector(".preview-media");
+      // Keep borrowed footage and its label together. Dither only real media.
+      if (media && !panel.hasAttribute("data-placeholder") && !outgoing.hasAttribute("data-placeholder")) {
+        mediaTransition = animateDither(media, timeSetting("--motion-dither-media"));
+      }
+      if (!mediaTransition) finishOutgoing();
+      else {
+        const animation = mediaTransition;
+        animation.finished.then(() => {
+          if (mediaTransition === animation) finishOutgoing();
+        }).catch(() => {});
+      }
+      animatePreview(panel);
       rows.forEach((item) => {
         item.classList.toggle("is-current", item === row);
         item.querySelector("button").setAttribute("aria-pressed", String(item === row));
       });
     }
+
     const video = panel.querySelector("video");
-    if (play && video && !reducedMotion.matches && !navigator.connection?.saveData) {
+    if (play && video && !reducedMotion.matches && !saveData) {
       if (!video.getAttribute("src")) video.src = video.dataset.src;
       video.play().catch(() => video.classList.remove("is-visible"));
     }
-  };
+  }
 
   for (const panel of panels) {
     const video = panel.querySelector("video");
     if (!video) continue;
     video.addEventListener("playing", () => {
       if (panel === active) video.classList.add("is-visible");
-      else video.pause();
+      else if (panel !== outgoing) video.pause();
     });
     video.addEventListener("ended", () => video.classList.remove("is-visible"));
   }
@@ -188,7 +475,13 @@ if (projectBrowser) {
       if (supportsHover.matches && event.pointerType === "mouse") show(row, true);
     });
     row.addEventListener("pointerleave", () => {
-      if (supportsHover.matches) stopPreview();
+      clearTimeout(leaveTimer);
+      if (supportsHover.matches) {
+        const current = active;
+        leaveTimer = setTimeout(() => {
+          if (current === active) stopVideo(current);
+        }, timeSetting("--motion-preview-grace"));
+      }
     });
     row.querySelector("a").addEventListener("focus", () => show(row, false));
     button.addEventListener("click", () => {
@@ -199,9 +492,21 @@ if (projectBrowser) {
     });
   }
 
-  reducedMotion.addEventListener("change", stopPreview);
-  supportsHover.addEventListener("change", stopPreview);
+  function stopAllPreviews() {
+    finishOutgoing();
+    stopVideo(active);
+  }
+
+  reducedMotion.addEventListener("change", stopAllPreviews);
+  supportsHover.addEventListener("change", stopAllPreviews);
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopPreview();
+    if (document.hidden) stopAllPreviews();
   });
 }
+
+const projectHeading = document.querySelector("[data-project-title-motion]");
+if (projectHeading && !reducedMotion.matches) {
+  requestAnimationFrame(() => animateText(projectHeading, "dither", timeSetting("--motion-prominent")));
+}
+
+for (const list of document.querySelectorAll("[data-row-texture]")) mountProjectRowTexture(list);

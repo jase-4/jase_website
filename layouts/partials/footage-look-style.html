@@ -1,0 +1,6 @@
+{{- if .grade -}}
+  --footage-saturation:{{ float .saturation }};--footage-brightness:{{ float .brightness }};
+{{- end -}}
+{{- if .texture -}}
+  --footage-scanlines:{{ float .scanlineOpacity }};--footage-noise:{{ float .noiseOpacity }};
+{{- end -}}

@@ -5,22 +5,22 @@
 {{ end }}
 <main id="main" class="project-browser frame" data-project-browser>
   <div class="browser-heading">
-    <h1>{{ .page.Title }}<span>.</span></h1>
+    <h1>{{ .page.Title }}{{- partial "branch-mark.html" (dict "ending" true) -}}</h1>
     <p class="eyebrow">{{ .label }}</p>
   </div>
   <div class="browser-preview" id="project-preview">
     {{ range $projects }}
-      <article class="preview-panel" data-preview-panel="{{ .id }}"{{ if ne .id $initial.id }} hidden{{ end }}>
-        {{ $media := . }}
-        {{ $placeholder := false }}
-        {{ if and hugo.IsServer (eq hugo.Environment "development") (not .cover) }}
-          {{ with .developmentPlaceholder }}
-            {{ with index site.Data.projects .sourceProject }}
-              {{ $media = . }}
-              {{ $placeholder = true }}
-            {{ end }}
+      {{ $media := . }}
+      {{ $placeholder := false }}
+      {{ if and hugo.IsServer (eq hugo.Environment "development") (not .cover) }}
+        {{ with .developmentPlaceholder }}
+          {{ with index site.Data.projects .sourceProject }}
+            {{ $media = . }}
+            {{ $placeholder = true }}
           {{ end }}
         {{ end }}
+      {{ end }}
+      <article class="preview-panel" data-preview-panel="{{ .id }}"{{ if $placeholder }} data-placeholder{{ end }}{{ if ne .id $initial.id }} hidden{{ end }}>
         {{ with $media.cover }}
           <div class="preview-media">
             <img src="{{ . | relURL }}" alt="{{ $media.coverAlt }}"{{ if ne $media.cover $initial.cover }} loading="lazy"{{ end }}>
@@ -38,13 +38,14 @@
         <div class="preview-copy">
           <h2>{{ .title }}</h2>
           <p>{{ .summary }}</p>
+          <p class="preview-tech">{{ delimit .technologies " · " }}</p>
           <p class="project-status">{{ .status }}</p>
           <a href="{{ .article | relURL }}">View project <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     {{ end }}
   </div>
-  <ul class="project-list browser-list">
+  <ul class="project-list browser-list" data-row-texture>
     {{ range $projects }}
       <li data-project-row="{{ .id }}" class="{{ if eq .id $initial.id }}is-current{{ end }}">
         <a href="{{ .article | relURL }}">

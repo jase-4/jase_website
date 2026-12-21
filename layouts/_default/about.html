@@ -8,7 +8,7 @@
     <div class="about-intro">
       <section aria-labelledby="about-name">
         <p class="eyebrow">About</p>
-        <h1 id="about-name">Jase <span>Branch.</span></h1>
+        <h1 id="about-name">Jase <span>Branch{{- partial "branch-mark.html" (dict "ending" true) -}}</span></h1>
         <div class="prose">{{ .Content }}</div>
         <div class="about-links">
           <a href="{{ "/resume.pdf" | relURL }}">Résumé ↗</a>

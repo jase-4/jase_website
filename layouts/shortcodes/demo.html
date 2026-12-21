@@ -4,7 +4,9 @@
 <figure class="article-demo">
   <div class="demo-media">
     {{ with .Get "annotation" }}
-      {{ $note := dict "text" . "placement" ($.Get "annotationPlacement" | default "inline") "mobilePlacement" ($.Get "annotationMobilePlacement" | default "inline") "visibility" ($.Get "annotationVisibility" | default "all") "motion" ($.Get "annotationMotion" | default "none") }}
+      {{ $note := dict "text" . "placement" ($.Get "annotationPlacement" | default "inline") "mobilePlacement" ($.Get "annotationMobilePlacement" | default "inline") "visibility" ($.Get "annotationVisibility" | default "all") "motion" ($.Get "annotationMotion" | default "scramble") }}
+      {{ with $.Get "annotationPhrases" }}{{ $note = merge $note (dict "phrases" (split . "|")) }}{{ end }}
+      {{ with $.Get "annotationHold" }}{{ $note = merge $note (dict "hold" .) }}{{ end }}
       {{ if isset $.Params "annotationOpacity" }}{{ $note = merge $note (dict "opacity" ($.Get "annotationOpacity")) }}{{ end }}
       {{ if isset $.Params "annotationDuration" }}{{ $note = merge $note (dict "duration" ($.Get "annotationDuration")) }}{{ end }}
       {{ partial "media-annotation.html" (dict "note" $note) }}

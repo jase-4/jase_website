@@ -34,6 +34,10 @@ robotic-arm:
   preview: /media/hero/arm.mp4
   previewAnnotation:
     text: Python sends pose and gripper commands over UART.
+    motion: handoff
+    handoff: UART · STM32 · PWM
+    phrases:
+      - The STM32 uses velocity-limited PWM servo control.
     placement: top-start
   facts:
     - value: 4 DOF
@@ -74,8 +78,9 @@ embedded-sensor-network:
   preview: /media/hero/sensors.mp4
   previewAnnotation:
     text: CAN link uses MCP2515 controllers and TJA1050 transceivers.
+    phrases:
+      - An ESP32 bridges processed data to a Python server over Wi-Fi.
     placement: top-start
-    motion: fade
   article: /posts/distrib_embed/
   repository: https://github.com/jase-4/embedded-sensor-network
 drone-simulation-testbed:

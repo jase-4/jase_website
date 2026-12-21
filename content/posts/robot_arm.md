@@ -20,7 +20,7 @@ I designed and built a physical 4-DOF robotic arm from scratch, combining embedd
 This project was my first serious attempt at building a robotic system that could physically interact with the world. It was also my first custom PCB and one of my largest CAD projects to date.
 
 ### Demo
-{{< demo src="/thumbs/robot.mp4" label="Robotic arm motion and gripper demonstration" annotation="The STM32 uses PWM and velocity limits to drive the servos." >}}
+{{< demo src="/thumbs/robot.mp4" label="Robotic arm motion and gripper demonstration" annotation="The STM32 uses PWM and velocity limits to drive the servos." annotationPhrases="Python sends pose and gripper commands over UART." >}}
 
 
 ---

@@ -5,7 +5,7 @@
   {{ partial "portfolio-header.html" . }}
   <main class="frame article-page" id="main">
     <header class="article-heading">
-      <h1>{{ .Title }}<span>.</span></h1>
+      <h1>{{ .Title }}{{- partial "branch-mark.html" (dict "ending" true) -}}</h1>
       <p class="article-lead">Engineering notes, experiments, and project updates.</p>
     </header>
     {{ with .Pages.ByDate.Reverse }}

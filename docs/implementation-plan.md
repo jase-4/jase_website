@@ -32,7 +32,7 @@ hugo server --bind 127.0.0.1 --port 1313 --destination /tmp/jase-portfolio-previ
 
 Open http://127.0.0.1:1313/. The temporary destination keeps the preview separate from the tracked public tree.
 
-Edit data/projects.yaml to change project metadata and data/montage.yaml to change the homepage clips. The original sources for the current montage are under static/thumbs. The arm uses robot.mp4 and robot2.jpeg. The other sequences use embed3.mp4 and embed2.png, drone_short.mp4 and drone_sim.png, and rend_short.mp4 and renderer.png. The corresponding derivatives in static/media/hero are muted H.264 MP4s and WebP posters. Only the arm currently has dedicated mobile files.
+Edit data/projects.yaml to change project metadata and data/montage.yaml to change the homepage clips. The original sources for the current montage are under static/thumbs. The arm uses robot.mp4 and robot2.jpeg. The homepage uses arm-long.mp4 and arm-mobile-long.mp4, two thirteen-second derivatives of that same demonstration. The other sequences use embed3.mp4 and embed2.png, drone_short.mp4 and drone_sim.png, and rend_short.mp4 and renderer.png. The corresponding derivatives in static/media/hero are muted H.264 MP4s and WebP posters. Only the arm currently has dedicated mobile files.
 
 ## Content workflow
 
@@ -61,6 +61,37 @@ Montage entries accept an optional `annotation` in `data/montage.yaml`. Use `pre
 - `text` sets the note. Keep it short and describe the system or test shown.
 - `placement` and `mobilePlacement` accept `top-start`, `top-end`, or `inline`. Inline is best for preserving the full picture and the video controls on demonstration pages.
 - `visibility` accepts `all`, `desktop`, `mobile`, or `hidden`. The mobile cutoff is 640 px.
-- `opacity` overrides the background alpha from 0 to 1. `duration` overrides transition timing in milliseconds. `motion` accepts `slide`, `fade`, or `none`. Reduced-motion preferences suppress the transition.
+- `opacity` overrides the background alpha from 0 to 1. `duration` overrides transition timing in milliseconds. `motion` accepts `scramble`, `slide`, `fade`, or `none`. Reduced-motion preferences suppress the transition.
 - For demo shortcodes, use the equivalent parameters with the annotation prefix, such as `annotationPlacement` or `annotationOpacity`. Demo annotations default to inline.
 - Shared defaults are in the annotation tokens in `assets/css/portfolio.css`. Development placeholders always show their source label in place of the usual project note.
+
+## Motion controls
+
+- The shared effects live in `assets/js/motion.js`. Set timings, color, scramble variation, and dither cell size in `assets/css/portfolio.css`. Character scrambling is the retained original effect. Ordered dithering now covers titles and media. A technical handoff is opt-in for annotations with documented hardware or interfaces.
+- For annotation sequences, keep the first line in `text` and supply additional lines in `phrases`. Use `hold` to override the reading interval in milliseconds. Demo shortcodes accept `annotationPhrases` with pipe-separated phrases and `annotationHold` in milliseconds. Visible annotations progress through the configured notes once per selection or playback and then hold. Homepage and demo annotations advance while their clips play.
+- Reduced motion disables decorative transitions and automatic montage and annotation rotation. Individual videos can still be played on request. Project rows share the same hover, focus, and press styles across the homepage, Projects, and Archive.
+
+## Homepage choreography
+
+- The professional titles have their own timer. Set the readable hold with `--motion-title-hold` and the two transitions with `--motion-title-dither` and `--motion-title-scramble`. These run independently of the selected footage. Pause homepage motion pauses both.
+- Set a montage clip's `playbackDuration` in seconds to determine when preparation for the next cut starts. Set `transitionDuration` in milliseconds on the incoming clip to override `--motion-montage-text`, the shared duration for the dithered cut, caption scramble, and annotation.
+- The montage keeps the current frame, caption, annotation, and progress indicator in place until the incoming video or poster is ready. At the cut, a 2 px ordered dither replaces the outgoing video without an opacity fade. The caption scrambles, the annotation uses its configured effect, and the progress switches at the same instant. The longer arm clip has a second engineering annotation during playback.
+
+## Development motion playground
+
+Open `/motion-playground/` on the local Hugo server. The development configuration mounts the page from `dev/content`. Production builds exclude the route and its bundles.
+
+The playground keeps character scrambling for comparison and groups the other studies by use. Signature studies include ordered dither and halftone reveals, fixed-position symbol decoding, analog strip distortion, brief technical symbols, and patterned image and video cuts. Everyday studies use a sparse dot texture on project rows and small interruptions along borders and dividers. The imagery and lettering references inform the patterns. The samples use the site's own typography, palette, project images, and footage.
+
+Replay runs the selected study once. Duration and strength apply to each study, and relevant studies expose cell size or media pattern. The row study also responds to hover, focus, and press. The playground honors reduced motion with a settled preview.
+
+Approved row texture settings are shared by Selected Work, Projects, and Archive. The grain settles in 620 ms and uses a 46% glyph ratio, 26% pixel density, 78% clustering, 84% opacity, and 3 px cells. Its tones are derived from the gold palette, and the mask reduces grain behind the labels.
+
+## Montage color grade and signal texture
+
+Set the homepage defaults in `data/montageLook.yaml`. A clip's `look` map in `data/montage.yaml` overrides only its listed fields. Color grading is a display treatment and leaves the encoded footage untouched.
+
+- `grade` enables `saturation` and `brightness`. A value of 1 retains the source. Darker clips can opt for less dimming.
+- `texture` enables static scanlines and grain, with separate `scanlineOpacity` and `noiseOpacity` values. Either value can be zero.
+- `distortion` enables a single local horizontal shift during a dither transition. Adjust `distortionStrength` as a fraction of frame width, `distortionEvery` as a cadence across eligible transitions, and `distortionDuration` in milliseconds. Reduced motion skips the signal patch.
+- In the development playground, choose **Montage grade and signal texture**. Choose a clip to load its current settings, then adjust the right-hand copy. The source at left is untreated. **Replay** plays both clips once and shows the transition effect if enabled. **Reset** restores the selected clip's settings without editing its YAML.

@@ -11,7 +11,7 @@
       {{ if eq $project.placement "archive" }}{{ $back = "/projects/archive/" }}{{ end }}
       <a class="back-link" href="{{ $back | relURL }}">← {{ if eq $project.placement "archive" }}Project archive{{ else }}All projects{{ end }}</a>
       <header class="article-heading">
-        <h1>{{ $project.title }}<span>.</span></h1>
+        <h1 data-project-title-motion>{{ $project.title }}{{- partial "branch-mark.html" (dict "ending" true) -}}</h1>
         <p class="article-lead">{{ $project.summary }}</p>
         <p class="article-status">{{ $project.status }}{{ with .Params.season }} · {{ . }}{{ end }}</p>
         <div class="article-meta">
@@ -33,7 +33,7 @@
     {{ else }}
       {{ if eq .Section "notebook" }}<a class="back-link" href="{{ "/notebook/" | relURL }}">← Notebook</a>{{ end }}
       <header class="article-heading">
-        <h1>{{ .Title }}<span>.</span></h1>
+        <h1>{{ .Title }}{{- partial "branch-mark.html" (dict "ending" true) -}}</h1>
         {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>{{ end }}
         {{ with .Description }}<p class="article-lead">{{ . }}</p>{{ end }}
       </header>
