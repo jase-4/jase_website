@@ -1,0 +1,49 @@
+{{- $activity := slice -}}
+{{- range site.Data.headerActivity -}}
+  {{- $entry := . -}}
+  {{- $project := index site.Data.projects .project -}}
+  {{- $message := .message -}}
+  {{- if and (not $message) $project -}}
+    {{- $message = printf "%s · %s" $project.title $project.status -}}
+  {{- end -}}
+  {{- $url := "" -}}
+  {{- with or $entry.url (and $project $project.article) -}}
+    {{- with site.GetPage . }}{{ $url = .RelPermalink }}{{ end -}}
+  {{- end -}}
+  {{- with $message -}}
+    {{- $activity = $activity | append (dict "text" . "short" ($entry.short | default .) "url" $url) -}}
+  {{- end -}}
+{{- end -}}
+<div class="header-telemetry" data-header-telemetry>
+  <div class="telemetry-clocks" hidden>
+    <div class="telemetry-clock">
+      <span class="telemetry-clock-label">Fort Worth</span>
+      <div class="telemetry-clock-value"><time data-fort-worth></time><span data-fort-worth-zone></span></div>
+    </div>
+    <div class="telemetry-clock telemetry-local">
+      <span class="telemetry-clock-label">Your local time</span>
+      <div class="telemetry-clock-value"><time data-local-time></time><span data-local-zone></span></div>
+    </div>
+  </div>
+  {{ with $activity }}
+    {{ $initial := index . 0 }}
+    <div class="telemetry-activity" data-header-activity="{{ . | jsonify }}">
+      <div class="telemetry-log">
+        <h2 class="telemetry-clock-label telemetry-log-heading">Development Log</h2>
+        <a class="telemetry-message"{{ with $initial.url }} href="{{ . }}"{{ end }}>
+          <span class="telemetry-long">{{ $initial.text }}</span>
+          <span class="telemetry-short">{{ $initial.short }}</span>
+        </a>
+      </div>
+      {{ if gt (len .) 1 }}
+        <button class="telemetry-wave-toggle" type="button" hidden
+                aria-label="Pause development updates" title="Pause development updates">
+          <svg class="telemetry-wave" viewBox="0 0 72 20" width="72" height="20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 10H11V7H15V13H19V10H28V4H32V16H36V7H40V10H50V8H54V12H58V10H72"/>
+            <path class="telemetry-wave-sweep" d="M0 10H11V7H15V13H19V10H28V4H32V16H36V7H40V10H50V8H54V12H58V10H72"/>
+          </svg>
+        </button>
+      {{ end }}
+    </div>
+  {{ end }}
+</div>

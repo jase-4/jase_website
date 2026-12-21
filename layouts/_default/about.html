@@ -11,10 +11,10 @@
         <h1 id="about-name">Jase <span>Branch{{- partial "branch-mark.html" (dict "ending" true) -}}</span></h1>
         <div class="prose">{{ .Content }}</div>
         <div class="about-links">
-          <a href="{{ "/resume.pdf" | relURL }}">Résumé ↗</a>
-          <a href="{{ $profile.github }}">GitHub ↗</a>
-          <a href="{{ $profile.linkedin }}">LinkedIn ↗</a>
-          <a href="mailto:{{ $profile.email }}">Email ↗</a>
+          <a href="{{ "/resume.pdf" | relURL }}">Résumé <span aria-hidden="true">→</span></a>
+          <a href="{{ $profile.github }}">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="{{ $profile.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="mailto:{{ $profile.email }}">Email</a>
         </div>
       </section>
       <img src="{{ "/media/projects/jase-branch.webp" | relURL }}" alt="Jase Branch">
@@ -25,8 +25,8 @@
       <div><dt>Tools</dt><dd>C++, Rust, Python, PCB design, and 3D printing</dd></div>
     </dl>
     <div class="browser-footer">
-      <a href="mailto:{{ $profile.email }}">Get in touch ↗</a>
-      <a href="{{ "/projects/" | relURL }}">Explore projects ↗</a>
+      <a href="mailto:{{ $profile.email }}">Get in touch</a>
+      <a href="{{ "/projects/" | relURL }}">Explore projects <span aria-hidden="true">→</span></a>
     </div>
   </main>
 </body>

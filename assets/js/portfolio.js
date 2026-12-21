@@ -1,9 +1,15 @@
 import {
   animateDither, animateFrames, animateText, cancelMotionWithin, clearOverlay,
-  reducedMotion, timeSetting
+  numberSetting, reducedMotion, setting, timeSetting
 } from "./motion.js";
+import { createHybridTexture, drawHybridTexture } from "./hybrid-texture.js";
 import { mountProjectRowTexture } from "./project-row-texture.js";
 import { applyFootageLook, duringSignalTransition, footageLook } from "./footage-look.js";
+
+import { mountHeaderTelemetry } from "./header-telemetry.js";
+
+const telemetry = document.querySelector("[data-header-telemetry]");
+if (telemetry) mountHeaderTelemetry(telemetry);
 
 const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".site-nav");
@@ -513,3 +519,89 @@ if (projectHeading && !reducedMotion.matches) {
 }
 
 for (const list of document.querySelectorAll("[data-row-texture]")) mountProjectRowTexture(list);
+
+const homeName = document.querySelector("[data-home-name]");
+if (homeName) {
+  const revealName = () => animateText(homeName, "dither", timeSetting("--motion-prominent"));
+  document.fonts.ready.then(() => requestAnimationFrame(revealName));
+}
+
+if ("IntersectionObserver" in window && document.body.classList.contains("home")) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      reveal.unobserve(target);
+      if (reducedMotion.matches) continue;
+
+      if (target.matches("[data-home-heading]")) {
+        animateText(target, "dither", timeSetting("--motion-prominent"));
+      } else {
+        revealPortrait(target, timeSetting("--motion-portrait-reveal", target));
+      }
+    }
+  }, { threshold: .16 });
+
+  for (const element of document.querySelectorAll("[data-home-heading], [data-home-portrait]")) {
+    reveal.observe(element);
+  }
+}
+
+function revealPortrait(portrait, duration) {
+  const dither = animateDither(portrait, duration);
+  if (!dither) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "home-portrait-texture";
+  canvas.setAttribute("aria-hidden", "true");
+  portrait.append(canvas);
+  canvas.width = canvas.clientWidth;
+  canvas.height = canvas.clientHeight;
+  const context = canvas.getContext("2d");
+  if (!context) {
+    canvas.remove();
+    return;
+  }
+
+  const { width, height } = canvas;
+  const leftEdge = width - portrait.clientWidth - 10;
+  const texture = createHybridTexture(width, height, {
+    cell: numberSetting("--row-grain-cell") || 3,
+    glyphRatio: numberSetting("--row-grain-glyph-ratio"),
+    density: numberSetting("--row-grain-density"),
+    clustering: numberSetting("--row-grain-clustering")
+  }, 2);
+  // Taper the larger cluster into the open space left of the portrait.
+  texture.marks = texture.marks.filter(({ x, y }) =>
+    (x < leftEdge + 22 && y > height * .09 &&
+      y < height * (.27 + .43 * Math.min(1, x / leftEdge))) ||
+    (x > width - 38 && y > height * .61) ||
+    (x > width * .72 && y > height - 24)
+  );
+  for (const mark of texture.marks) {
+    if (mark.x < leftEdge) {
+      mark.alpha *= .12 + .88 * Math.min(1, mark.x / (leftEdge * .8));
+    }
+  }
+
+  const colors = {
+    accent: setting("--accent"), muted: setting("--muted"), text: setting("--text")
+  };
+  drawHybridTexture(context, texture, 1, .92, colors);
+  const settledOpacity = .26;
+  const grain = animateFrames(canvas, [
+    { opacity: 0 }, { opacity: 1, offset: .36 }, { opacity: settledOpacity }
+  ], { duration });
+  if (grain) {
+    grain.finished.then(() => {
+      for (const mark of texture.marks) {
+        if (mark.x < leftEdge + 22) mark.alpha = Math.min(1, mark.alpha * 1.28);
+      }
+      context.clearRect(0, 0, width, height);
+      drawHybridTexture(context, texture, 1, .92, colors);
+      canvas.style.opacity = settledOpacity;
+    }, () => canvas.remove());
+  } else {
+    canvas.remove();
+  }
+  reducedMotion.addEventListener("change", () => canvas.remove(), { once: true });
+}

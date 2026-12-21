@@ -13,7 +13,7 @@
         {{ range . }}
           <li>
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-            <h2><a href="{{ .RelPermalink }}">{{ .Title }} ↗</a></h2>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></h2>
             {{ with .Description }}<p>{{ . }}</p>{{ end }}
           </li>
         {{ end }}

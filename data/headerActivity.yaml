@@ -1,0 +1,11 @@
+# Text defaults to the project title and status in projects.yaml.
+# Optional overrides: message, short, and url (an existing Hugo page path).
+# Entries without a URL use their project's article when it exists.
+- project: fpga-camera-pipeline
+  short: FPGA · Camera acquisition verified
+- project: px4-quadcopter
+  short: PX4 · Aircraft flight-tested
+- project: robotic-arm
+  short: Robotic arm · Functional prototype
+- project: fixed-wing-aircraft
+  short: Fixed wing · Prototyping in progress

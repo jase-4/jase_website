@@ -40,7 +40,7 @@
           <p>{{ .summary }}</p>
           <p class="preview-tech">{{ delimit .technologies " · " }}</p>
           <p class="project-status">{{ .status }}</p>
-          <a href="{{ .article | relURL }}">View project <span aria-hidden="true">↗</span></a>
+          <a href="{{ .article | relURL }}">View project <span aria-hidden="true">→</span></a>
         </div>
       </article>
     {{ end }}
@@ -52,7 +52,7 @@
           <strong>{{ .title }}</strong>
           <span class="row-summary">{{ .domain }}</span>
           <span class="project-tech">{{ delimit .technologies " · " }}</span>
-          <span class="project-arrow" aria-hidden="true">↗</span>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
         <button class="preview-toggle" type="button" aria-label="Preview {{ .title }}" aria-controls="project-preview" aria-pressed="{{ eq .id $initial.id }}" hidden>
           <span aria-hidden="true">Preview</span>
@@ -62,6 +62,6 @@
   </ul>
   <div class="browser-footer">
     <span>{{ .footer }}</span>
-    <a href="{{ .url | relURL }}">{{ .link }} <span aria-hidden="true">↗</span></a>
+    <a href="{{ .url | relURL }}">{{ .link }} <span aria-hidden="true">→</span></a>
   </div>
 </main>
