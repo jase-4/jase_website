@@ -91,7 +91,6 @@
         <div class="home-personal-copy">
           <h2 id="behind-the-work">Behind the work{{- partial "branch-mark.html" (dict "ending" true) -}}</h2>
           <p>{{ .summary }}</p>
-          {{ with .personal }}<p>{{ . }}</p>{{ end }}
           <div class="home-personal-links">
             <a class="text-link" href="{{ "/about/" | relURL }}">About me <span aria-hidden="true">↗</span></a>
             {{ with $profile.linkedin }}<a class="text-link" href="{{ . }}">LinkedIn <span aria-hidden="true">↗</span></a>{{ end }}

@@ -11,10 +11,9 @@ homeIntroduction:
   summary: >-
     I'm a computer science graduate in Fort Worth. I build embedded software and
     enjoy the hands-on work of getting a robot or aircraft to respond to the code I write.
-  personal: Outside engineering, I study Japanese, play guitar, and enjoy reading.
   portrait:
     src: /media/projects/jase-branch.webp
     alt: Jase Branch
     position: "50% 44%"
     mobilePosition: "50% 45%"
-    mobileRatio: 1.5
+    mobileRatio: 1.25

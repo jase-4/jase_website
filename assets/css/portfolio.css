@@ -257,14 +257,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   display: grid;
   align-items: center;
   min-block-size: clamp(20rem, 28vw, 25rem);
-  border-block-start: 1px solid var(--line);
-  background: linear-gradient(110deg, var(--surface-wash), transparent 78%);
 }
 .home-personal-media {
   position: absolute;
-  inset: 0 max(0px, calc(46% - 28rem)) 0 auto;
-  inline-size: min(49%, 30rem);
-  mask-image: linear-gradient(90deg, transparent, #000 29%, #000 93%, transparent);
+  inset: 0 max(0px, calc(46% - 26rem)) 0 auto;
+  inline-size: min(49%, 25rem);
 }
 .home-personal-media img {
   display: block;
@@ -278,7 +275,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(0deg, var(--ink), transparent 18%);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--ink) 50%, transparent), transparent 12%);
 }
 .home-personal-copy {
   position: relative;
@@ -308,7 +305,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     position: relative;
     inset: auto;
     inline-size: 100%;
-    mask-image: none;
   }
   .home-personal-media img {
     aspect-ratio: var(--portrait-mobile-ratio);
@@ -317,10 +313,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   }
   .home-personal-copy {
     inline-size: auto;
-    margin-block-start: calc(-1 * var(--space-5));
-    padding: 0 var(--space-4) var(--space-5);
+    padding: var(--space-2) var(--space-4) var(--space-5);
   }
-  .home-personal-copy:first-child { margin-block-start: 0; padding-block-start: var(--space-5); }
+  .home-personal-copy:first-child { padding-block-start: var(--space-5); }
 }
 
 /* Shared row interaction. The project index also supplies a persistent preview selection. */
