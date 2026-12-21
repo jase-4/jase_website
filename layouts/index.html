@@ -62,38 +62,44 @@
         {{ end }}
       </div>
     </section>
-    <div class="home-below frame">
-      <section class="home-intro" aria-labelledby="home-about-heading">
-        <h2 class="eyebrow" id="home-about-heading">About</h2>
-        {{ with $profile.homePortrait }}
-        <img class="home-portrait" src="{{ .src | relURL }}" alt="{{ .alt }}"
-             loading="lazy" decoding="async"
-             style="--portrait-focus:{{ .focus | default "50% 40%" }};--portrait-ratio:{{ .ratio | default 0.8 }}">
+    <section class="selected frame" aria-labelledby="selected-heading">
+      <div class="section-heading">
+        <h2 id="selected-heading">Selected work</h2>
+        <a href="{{ "/projects/" | relURL }}">Project index <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="project-list project-rows" data-row-texture>
+        {{ range partial "project-list.html" "featured" }}
+          {{ $url := .article | default (printf "/projects/#%s" .id) }}
+          <li><a href="{{ $url | relURL }}">
+            <strong>{{ .title }}</strong>
+            <span class="project-tech">{{ delimit .technologies " · " }}</span>
+            <span class="project-domain">{{ .domain }}</span>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a></li>
         {{ end }}
-        <p class="home-intro-copy">{{ $profile.homeIntro }}</p>
-        <div class="home-intro-links">
-          <a class="text-link" href="{{ "/about/" | relURL }}">About me <span aria-hidden="true">↗</span></a>
-          {{ with $profile.linkedin }}<a class="text-link" href="{{ . }}">LinkedIn <span aria-hidden="true">↗</span></a>{{ end }}
+      </ul>
+    </section>
+    {{ with $profile.homeIntroduction }}
+    <section class="frame home-personal" aria-labelledby="behind-the-work">
+      <div class="home-personal-scene">
+        {{ with .portrait }}
+        <div class="home-personal-media">
+          <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async"
+               style="--portrait-position:{{ .position | default "50% 40%" }};--portrait-mobile-position:{{ .mobilePosition | default .position | default "50% 40%" }};--portrait-mobile-ratio:{{ .mobileRatio | default 1.75 }}">
         </div>
-      </section>
-      <section class="selected home-work" aria-labelledby="selected-heading">
-        <div class="section-heading">
-          <h2 id="selected-heading">Selected work</h2>
-          <a href="{{ "/projects/" | relURL }}">Project index <span aria-hidden="true">↗</span></a>
+        {{ end }}
+        <div class="home-personal-copy">
+          <h2 id="behind-the-work">Behind the work{{- partial "branch-mark.html" (dict "ending" true) -}}</h2>
+          <p>{{ .summary }}</p>
+          {{ with .personal }}<p>{{ . }}</p>{{ end }}
+          <div class="home-personal-links">
+            <a class="text-link" href="{{ "/about/" | relURL }}">About me <span aria-hidden="true">↗</span></a>
+            {{ with $profile.linkedin }}<a class="text-link" href="{{ . }}">LinkedIn <span aria-hidden="true">↗</span></a>{{ end }}
+          </div>
         </div>
-        <ul class="project-list project-rows" data-row-texture>
-          {{ range partial "project-list.html" "featured" }}
-            {{ $url := .article | default (printf "/projects/#%s" .id) }}
-            <li><a href="{{ $url | relURL }}">
-              <strong>{{ .title }}</strong>
-              <span class="project-tech">{{ delimit .technologies " · " }}</span>
-              <span class="project-domain">{{ .domain }}</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </a></li>
-          {{ end }}
-        </ul>
-      </section>
-    </div>
+      </div>
+    </section>
+    {{ end }}
   </main>
 </body>
 </html>
