@@ -1,0 +1,15 @@
+- { id: current-direction, name: Current direction, dominant: "#121314", secondary: "#EAEAE5", accent: "#E3BD65" }
+- { id: cool-industrial, name: Cool industrial, dominant: "#121518", secondary: "#46535E", accent: "#E3BD65" }
+- { id: muted-military, name: Muted military, dominant: "#131613", secondary: "#424B40", accent: "#E3BD65" }
+- { id: warm-industrial, name: Warm industrial, dominant: "#161413", secondary: "#504740", accent: "#E3BD65" }
+- { id: industrial-steel, name: Industrial steel, dominant: "#101418", secondary: "#394955", accent: "#E8BD63" }
+- { id: oxidized-copper, name: Oxidized copper, dominant: "#111A1B", secondary: "#354D4C", accent: "#E29A70" }
+- { id: glacial-amber, name: Glacial amber, dominant: "#10191D", secondary: "#31545D", accent: "#FFCF79" }
+- { id: arctic-signal, name: Arctic signal, dominant: "#10161C", secondary: "#344C5B", accent: "#65D9E8" }
+- { id: ultraviolet, name: Ultraviolet, dominant: "#14131B", secondary: "#3C3650", accent: "#B8A2FF" }
+- { id: acid-olive, name: Acid olive, dominant: "#141813", secondary: "#414B38", accent: "#D5E76C" }
+- { id: aerospace-orange, name: Aerospace orange, dominant: "#11171E", secondary: "#354556", accent: "#FF9955" }
+- { id: mineral-jade, name: Mineral jade, dominant: "#131819", secondary: "#394B50", accent: "#78E2B5" }
+- { id: electric-periwinkle, name: Electric periwinkle, dominant: "#14161D", secondary: "#383E55", accent: "#A0B5FF" }
+- { id: signal-rose, name: Signal rose, dominant: "#181519", secondary: "#493A48", accent: "#FF829E" }
+- { id: titanium-brass, name: Titanium brass, dominant: "#141516", secondary: "#454A4E", accent: "#C8A56B" }

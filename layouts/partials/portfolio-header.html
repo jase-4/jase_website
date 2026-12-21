@@ -1,0 +1,15 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="wordmark" href="{{ "/" | relURL }}" aria-label="Jase Branch home">JASE{{- partial "branch-mark.html" (dict "ending" false) -}}</a>
+    {{ partial "header-telemetry.html" . }}
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      {{ range slice "Projects" "Notebook" "About" }}
+        {{ $url := printf "/%s/" (lower .) }}
+        <a href="{{ $url | relURL }}"{{ if eq $.RelPermalink ($url | relURL) }} aria-current="page"{{ else if or (eq $.Section (lower .)) (and (eq . "Projects") (eq $.Section "posts")) }} aria-current="true"{{ end }}>{{ . }}</a>
+      {{ end }}
+      <a class="resume-link" href="{{ "/resume.pdf" | relURL }}">Résumé <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>

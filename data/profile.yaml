@@ -1,0 +1,28 @@
+name: Jase Branch
+location: Fort Worth, TX
+summary: From digital logic to autonomous systems.
+heroStack: [C, C++, Rust, Python, SystemVerilog]
+github: https://github.com/jase-4
+linkedin: https://www.linkedin.com/in/jase-branch/
+heroSpecialization: Embedded Systems · Flight Software · Autonomy
+heroBuilding:
+  - Unmanned aircraft systems
+  - Embedded firmware
+  - Flight software integration
+  - Real-time systems
+  - Aircraft design tools
+  - FPGA image pipelines
+  - Robotics platforms
+email: jase_branch4@outlook.com
+homeIntroduction:
+  summary: >-
+    I'm a computer science graduate in Fort Worth. I build embedded software and
+    enjoy the hands-on work of getting a robot or aircraft to respond to the code I write.
+  direction: I'm interested in opportunities in embedded software, robotics, and autonomous systems.
+  portrait:
+    src: /thumbs/me2.jpg
+    alt: Jase Branch
+    position: "50% 44%"
+    ratio: 1.12
+    mobilePosition: "50% 45%"
+    mobileRatio: 1.25

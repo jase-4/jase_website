@@ -1,0 +1,82 @@
+# The first enabled entry opens the homepage. Reorder entries or set enabled: false to hide one.
+- label: 4-DOF Robotic Arm
+  alt: The robotic arm and its control electronics on a workbench
+  poster: /media/hero/arm.webp
+  mobilePoster: /media/hero/arm-mobile.webp
+  video: /media/hero/arm-long.mp4
+  mobileVideo: /media/hero/arm-mobile-long.mp4
+  playbackDuration: 10.4
+  transitionDuration: 1560
+  position: 65% 43%
+  zoom: 1.08
+  mobilePosition: 78% 32%
+  focalPoint: 65% 34%
+  mobileFocalPoint: 75% 36%
+  mobileZoom: 1.02
+  annotation:
+    text: A tabletop test exercises the printed arm’s joints and gripper.
+    hold: 4600
+    motion: handoff
+    handoff: UART · STM32 · PWM
+    phrases:
+      - Python sends pose and gripper commands over UART.
+    placement: top-end
+    mobilePlacement: top-end
+- label: Embedded Distributed Sensor Network
+  alt: Embedded development boards connected on a bench
+  poster: /media/hero/sensors.webp
+  video: /media/hero/sensors.mp4
+  look:
+    saturation: 0.91
+    brightness: 0.97
+  playbackDuration: 5.9
+  transitionDuration: 1500
+  position: 54% 46%
+  frameWidth: 69%
+  edgeFeather: 20%
+  mobilePosition: 54% 50%
+  focalPoint: 57% 48%
+  mobileFocalPoint: 62% 44%
+  annotation:
+    text: A bench prototype routes sensor readings between embedded nodes.
+    placement: top-end
+    mobilePlacement: top-end
+- label: Drone Simulation Testbed
+  alt: Rendered quadcopter in the Drone Simulation Testbed
+  poster: /media/hero/simulation.webp
+  video: /media/hero/simulation.mp4
+  look:
+    saturation: 0.92
+    brightness: 0.99
+    scanlineOpacity: 0.021
+    noiseOpacity: 0.013
+  playbackDuration: 5.7
+  position: 41% 42%
+  frameWidth: 72%
+  edgeFeather: 18%
+  zoom: 1.07
+  mobilePosition: 35% 48%
+  focalPoint: 47% 45%
+  mobileFocalPoint: 42% 44%
+  mobileZoom: 1.03
+  annotation:
+    text: A virtual testbed exercises flight-control logic with simulated sensors.
+    placement: top-end
+    mobilePlacement: top-end
+- label: OpenGL Renderer
+  alt: Reflective objects rendered in the OpenGL project
+  poster: /media/hero/renderer.webp
+  video: /media/hero/renderer.mp4
+  look:
+    saturation: 0.82
+    brightness: 0.95
+  playbackDuration: 5.6
+  transitionDuration: 1680
+  position: 58% 45%
+  mobilePosition: 58% 50%
+  focalPoint: 62% 48%
+  mobileFocalPoint: 64% 47%
+  annotation:
+    text: A real-time graphics experiment in dynamic lighting and shadows.
+    placement: top-end
+    mobilePlacement: top-end

@@ -1,0 +1,5 @@
+{{- $css := resources.Get "css/development-palette.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<script id="development-palette-data" type="application/json">{{ site.Data.palettePresets | jsonify | safeJS }}</script>
+{{- $js := resources.Get "js/development-palette.js" | minify | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}"></script>

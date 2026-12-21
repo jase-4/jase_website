@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PX4 Quadcopter | Jase Branch</title>
+<meta name="description" content="From digital logic to autonomous systems.">
+<link rel="stylesheet" href="/css/development-palette.min.09d25ef821f7d305f4c172d9f0b3d9b77dd446ca6d36325818cf962be04844fb.css">
+<script id="development-palette-data" type="application/json">[{"accent":"#E3BD65","dominant":"#121314","id":"current-direction","name":"Current direction","secondary":"#EAEAE5"},{"accent":"#E3BD65","dominant":"#121518","id":"cool-industrial","name":"Cool industrial","secondary":"#46535E"},{"accent":"#E3BD65","dominant":"#131613","id":"muted-military","name":"Muted military","secondary":"#424B40"},{"accent":"#E3BD65","dominant":"#161413","id":"warm-industrial","name":"Warm industrial","secondary":"#504740"},{"accent":"#E8BD63","dominant":"#101418","id":"industrial-steel","name":"Industrial steel","secondary":"#394955"},{"accent":"#E29A70","dominant":"#111A1B","id":"oxidized-copper","name":"Oxidized copper","secondary":"#354D4C"},{"accent":"#FFCF79","dominant":"#10191D","id":"glacial-amber","name":"Glacial amber","secondary":"#31545D"},{"accent":"#65D9E8","dominant":"#10161C","id":"arctic-signal","name":"Arctic signal","secondary":"#344C5B"},{"accent":"#B8A2FF","dominant":"#14131B","id":"ultraviolet","name":"Ultraviolet","secondary":"#3C3650"},{"accent":"#D5E76C","dominant":"#141813","id":"acid-olive","name":"Acid olive","secondary":"#414B38"},{"accent":"#FF9955","dominant":"#11171E","id":"aerospace-orange","name":"Aerospace orange","secondary":"#354556"},{"accent":"#78E2B5","dominant":"#131819","id":"mineral-jade","name":"Mineral jade","secondary":"#394B50"},{"accent":"#A0B5FF","dominant":"#14161D","id":"electric-periwinkle","name":"Electric periwinkle","secondary":"#383E55"},{"accent":"#FF829E","dominant":"#181519","id":"signal-rose","name":"Signal rose","secondary":"#493A48"},{"accent":"#C8A56B","dominant":"#141516","id":"titanium-brass","name":"Titanium brass","secondary":"#454A4E"}]</script>
+<script type="module" src="/js/development-palette.min.1688b015d88a66fc77ba26a1247fdaa6cf0a26e80de6c78f479657a3075c7b86.js"></script>
+
+
+<link rel="icon" type="image/svg+xml" href="/icons/branch.0d5d83f9aa1a52780fa1ee849cbaf20949ed0d74785fc8db87f2bca81ecb57d7.svg">
+
+<link rel="stylesheet" href="/css/portfolio.min.0f82c84e26523c3d45a91befbd0243bdeabee9f98646b1d0eee669166bf06c2f.css">
+
+
+<script type="module" src="/js/portfolio.95cd457662036dbf5acc1add72516fcd9dcbf989c0d8ca87329df666ee8d8775.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="wordmark" href="/" aria-label="Jase Branch home">JASE<svg class="branch-mark" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+     stroke-width="1.9" stroke-linecap="butt" stroke-linejoin="miter"
+     aria-hidden="true" focusable="false">
+  <path d="M2 14.5 6.5 10 10 6.6 14 1.8M4 12.5 7.7 13.1M6.5 10 5.25 5.6 2.5 3.1M10 6.6 13 7 15.1 5.8M12 4.2 11.15 1.95"/>
+</svg>
+</a>
+    <div class="header-telemetry" data-header-telemetry>
+  <div class="telemetry-clocks" hidden>
+    <div class="telemetry-clock">
+      <span class="telemetry-clock-label">Fort Worth</span>
+      <div class="telemetry-clock-value"><time data-fort-worth></time><span data-fort-worth-zone></span></div>
+    </div>
+    <div class="telemetry-clock telemetry-local">
+      <span class="telemetry-clock-label">Your local time</span>
+      <div class="telemetry-clock-value"><time data-local-time></time><span data-local-zone></span></div>
+    </div>
+  </div>
+  
+    
+    <div class="telemetry-activity" data-header-activity="[{&#34;short&#34;:&#34;FPGA · Camera acquisition verified&#34;,&#34;text&#34;:&#34;FPGA Camera Pipeline · Camera acquisition hardware-verified&#34;,&#34;url&#34;:&#34;/projects/fpga-camera-pipeline/&#34;},{&#34;short&#34;:&#34;PX4 · Aircraft flight-tested&#34;,&#34;text&#34;:&#34;PX4 Quadcopter · Custom aircraft flight-tested&#34;,&#34;url&#34;:&#34;/projects/px4-quadcopter/&#34;},{&#34;short&#34;:&#34;Robotic arm · Functional prototype&#34;,&#34;text&#34;:&#34;4-DOF Robotic Arm · Functional physical prototype&#34;,&#34;url&#34;:&#34;/posts/robot_arm/&#34;},{&#34;short&#34;:&#34;Fixed wing · Prototyping in progress&#34;,&#34;text&#34;:&#34;Fixed-Wing Aircraft · Design and prototyping in progress&#34;,&#34;url&#34;:&#34;/projects/fixed-wing-aircraft/&#34;}]">
+      <div class="telemetry-log">
+        <h2 class="telemetry-clock-label telemetry-log-heading">Development Log</h2>
+        <a class="telemetry-message" href="/projects/fpga-camera-pipeline/">
+          <span class="telemetry-long">FPGA Camera Pipeline · Camera acquisition hardware-verified</span>
+          <span class="telemetry-short">FPGA · Camera acquisition verified</span>
+        </a>
+      </div>
+      
+        <button class="telemetry-wave-toggle" type="button" hidden
+                aria-label="Pause development updates" title="Pause development updates">
+          <svg class="telemetry-wave" viewBox="0 0 72 20" width="72" height="20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 10H11V7H15V13H19V10H28V4H32V16H36V7H40V10H50V8H54V12H58V10H72"/>
+            <path class="telemetry-wave-sweep" d="M0 10H11V7H15V13H19V10H28V4H32V16H36V7H40V10H50V8H54V12H58V10H72"/>
+          </svg>
+        </button>
+      
+    </div>
+  
+</div>
+
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      
+        
+        <a href="/projects/" aria-current="true">Projects</a>
+      
+        
+        <a href="/notebook/">Notebook</a>
+      
+        
+        <a href="/about/">About</a>
+      
+      <a class="resume-link" href="/resume.pdf">Résumé <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+
+  
+  
+  <main id="main" class="frame article-page">
+    
+      
+      
+      <a class="back-link" href="/projects/">← All projects</a>
+      <header class="article-heading">
+        <h1 data-project-title-motion>PX4 Quadcopter<svg class="branch-mark branch-mark-ending" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+     stroke-width="1.9" stroke-linecap="butt" stroke-linejoin="miter"
+     aria-hidden="true" focusable="false">
+  <path d="M2 14.5 6.5 10 10 6.6 14 1.8M4 12.5 7.7 13.1M6.5 10 5.25 5.6 2.5 3.1M10 6.6 13 7 15.1 5.8M12 4.2 11.15 1.95"/>
+</svg>
+</h1>
+        <p class="article-lead">Custom quadcopter airframe and PX4 flight-system integration.</p>
+        <p class="article-status">Custom aircraft flight-tested</p>
+        <div class="article-meta">
+          
+          <span>PX4 · STM32H7 · C&#43;&#43;</span>
+        </div>
+      </header>
+      
+      
+    
+    
+  </main>
+</body>
+</html>

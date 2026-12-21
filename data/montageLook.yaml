@@ -1,0 +1,12 @@
+grade: true
+saturation: 0.87
+brightness: 0.93
+
+texture: true
+scanlineOpacity: 0.018
+noiseOpacity: 0.012
+
+distortion: true
+distortionStrength: 0.004
+distortionEvery: 3
+distortionDuration: 110

@@ -1,45 +1,121 @@
-<!DOCTYPE html>
-<html>
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-  <meta charset="UTF-8">
-  <title>Cuda Boid Sim</title>
+<!doctype html>
+<html lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuda Boid Sim | Jase Branch</title>
+<meta name="description" content="From digital logic to autonomous systems.">
+<link rel="stylesheet" href="/css/development-palette.min.09d25ef821f7d305f4c172d9f0b3d9b77dd446ca6d36325818cf962be04844fb.css">
+<script id="development-palette-data" type="application/json">[{"accent":"#E3BD65","dominant":"#121314","id":"current-direction","name":"Current direction","secondary":"#EAEAE5"},{"accent":"#E3BD65","dominant":"#121518","id":"cool-industrial","name":"Cool industrial","secondary":"#46535E"},{"accent":"#E3BD65","dominant":"#131613","id":"muted-military","name":"Muted military","secondary":"#424B40"},{"accent":"#E3BD65","dominant":"#161413","id":"warm-industrial","name":"Warm industrial","secondary":"#504740"},{"accent":"#E8BD63","dominant":"#101418","id":"industrial-steel","name":"Industrial steel","secondary":"#394955"},{"accent":"#E29A70","dominant":"#111A1B","id":"oxidized-copper","name":"Oxidized copper","secondary":"#354D4C"},{"accent":"#FFCF79","dominant":"#10191D","id":"glacial-amber","name":"Glacial amber","secondary":"#31545D"},{"accent":"#65D9E8","dominant":"#10161C","id":"arctic-signal","name":"Arctic signal","secondary":"#344C5B"},{"accent":"#B8A2FF","dominant":"#14131B","id":"ultraviolet","name":"Ultraviolet","secondary":"#3C3650"},{"accent":"#D5E76C","dominant":"#141813","id":"acid-olive","name":"Acid olive","secondary":"#414B38"},{"accent":"#FF9955","dominant":"#11171E","id":"aerospace-orange","name":"Aerospace orange","secondary":"#354556"},{"accent":"#78E2B5","dominant":"#131819","id":"mineral-jade","name":"Mineral jade","secondary":"#394B50"},{"accent":"#A0B5FF","dominant":"#14161D","id":"electric-periwinkle","name":"Electric periwinkle","secondary":"#383E55"},{"accent":"#FF829E","dominant":"#181519","id":"signal-rose","name":"Signal rose","secondary":"#493A48"},{"accent":"#C8A56B","dominant":"#141516","id":"titanium-brass","name":"Titanium brass","secondary":"#454A4E"}]</script>
+<script type="module" src="/js/development-palette.min.1688b015d88a66fc77ba26a1247fdaa6cf0a26e80de6c78f479657a3075c7b86.js"></script>
 
-   <link rel="icon" type="image/png" href="/thumbs/logo.png">
 
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/icons/branch.0d5d83f9aa1a52780fa1ee849cbaf20949ed0d74785fc8db87f2bca81ecb57d7.svg">
 
-  <link rel="stylesheet" href="/post.css">
+<link rel="stylesheet" href="/css/portfolio.min.0f82c84e26523c3d45a91befbd0243bdeabee9f98646b1d0eee669166bf06c2f.css">
+
+
+<script type="module" src="/js/portfolio.95cd457662036dbf5acc1add72516fcd9dcbf989c0d8ca87329df666ee8d8775.js"></script>
 </head>
-
-
-
 <body>
- <nav class="side-button-group">
-      <a href="/" class="button-link">Home</a>
-       <a href="/posts/" class="button-link">Projects</a>
-    <a href="https://github.com/jase-4" target="_blank" class="button-link">GitHub</a>
-    <a href="https://www.linkedin.com/in/jase-branch/" target="_blank" class="button-link">LinkedIn</a>
-   
-     <a href="/resume.pdf" class="button-link">Resume</a>
-      
-  </nav>
-   
-  </nav>
-<div class="container">
-  <main>
-    <h1>Cuda Boid Sim</h1>
-   
-  <p class="project-season">Spring - Summer 2025</p>
-
- 
-    <a href="https://github.com/jase-4/boid-sim" target="_blank" class="github-link">View on GitHub →</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="wordmark" href="/" aria-label="Jase Branch home">JASE<svg class="branch-mark" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+     stroke-width="1.9" stroke-linecap="butt" stroke-linejoin="miter"
+     aria-hidden="true" focusable="false">
+  <path d="M2 14.5 6.5 10 10 6.6 14 1.8M4 12.5 7.7 13.1M6.5 10 5.25 5.6 2.5 3.1M10 6.6 13 7 15.1 5.8M12 4.2 11.15 1.95"/>
+</svg>
+</a>
+    <div class="header-telemetry" data-header-telemetry>
+  <div class="telemetry-clocks" hidden>
+    <div class="telemetry-clock">
+      <span class="telemetry-clock-label">Fort Worth</span>
+      <div class="telemetry-clock-value"><time data-fort-worth></time><span data-fort-worth-zone></span></div>
+    </div>
+    <div class="telemetry-clock telemetry-local">
+      <span class="telemetry-clock-label">Your local time</span>
+      <div class="telemetry-clock-value"><time data-local-time></time><span data-local-zone></span></div>
+    </div>
+  </div>
   
-    <article><h2 id="overview">Overview</h2>
+    
+    <div class="telemetry-activity" data-header-activity="[{&#34;short&#34;:&#34;FPGA · Camera acquisition verified&#34;,&#34;text&#34;:&#34;FPGA Camera Pipeline · Camera acquisition hardware-verified&#34;,&#34;url&#34;:&#34;/projects/fpga-camera-pipeline/&#34;},{&#34;short&#34;:&#34;PX4 · Aircraft flight-tested&#34;,&#34;text&#34;:&#34;PX4 Quadcopter · Custom aircraft flight-tested&#34;,&#34;url&#34;:&#34;/projects/px4-quadcopter/&#34;},{&#34;short&#34;:&#34;Robotic arm · Functional prototype&#34;,&#34;text&#34;:&#34;4-DOF Robotic Arm · Functional physical prototype&#34;,&#34;url&#34;:&#34;/posts/robot_arm/&#34;},{&#34;short&#34;:&#34;Fixed wing · Prototyping in progress&#34;,&#34;text&#34;:&#34;Fixed-Wing Aircraft · Design and prototyping in progress&#34;,&#34;url&#34;:&#34;/projects/fixed-wing-aircraft/&#34;}]">
+      <div class="telemetry-log">
+        <h2 class="telemetry-clock-label telemetry-log-heading">Development Log</h2>
+        <a class="telemetry-message" href="/projects/fpga-camera-pipeline/">
+          <span class="telemetry-long">FPGA Camera Pipeline · Camera acquisition hardware-verified</span>
+          <span class="telemetry-short">FPGA · Camera acquisition verified</span>
+        </a>
+      </div>
+      
+        <button class="telemetry-wave-toggle" type="button" hidden
+                aria-label="Pause development updates" title="Pause development updates">
+          <svg class="telemetry-wave" viewBox="0 0 72 20" width="72" height="20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 10H11V7H15V13H19V10H28V4H32V16H36V7H40V10H50V8H54V12H58V10H72"/>
+            <path class="telemetry-wave-sweep" d="M0 10H11V7H15V13H19V10H28V4H32V16H36V7H40V10H50V8H54V12H58V10H72"/>
+          </svg>
+        </button>
+      
+    </div>
+  
+</div>
+
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      
+        
+        <a href="/projects/" aria-current="true">Projects</a>
+      
+        
+        <a href="/notebook/">Notebook</a>
+      
+        
+        <a href="/about/">About</a>
+      
+      <a class="resume-link" href="/resume.pdf">Résumé <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+
+  
+  
+  <main id="main" class="frame article-page">
+    
+      
+      
+      <a class="back-link" href="/projects/archive/">← Project archive</a>
+      <header class="article-heading">
+        <h1 data-project-title-motion>CUDA Boid Simulation<svg class="branch-mark branch-mark-ending" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+     stroke-width="1.9" stroke-linecap="butt" stroke-linejoin="miter"
+     aria-hidden="true" focusable="false">
+  <path d="M2 14.5 6.5 10 10 6.6 14 1.8M4 12.5 7.7 13.1M6.5 10 5.25 5.6 2.5 3.1M10 6.6 13 7 15.1 5.8M12 4.2 11.15 1.95"/>
+</svg>
+</h1>
+        <p class="article-lead">CPU and GPU performance comparisons for a flocking simulation.</p>
+        <p class="article-status">Earlier software experiment · Spring 2025 - Summer 2025</p>
+        <div class="article-meta">
+          <a href="https://github.com/jase-4/boid-sim">Source code <span aria-hidden="true">↗</span></a>
+          <span>CUDA · C&#43;&#43; · OpenGL</span>
+        </div>
+      </header>
+      
+        <figure class="article-cover">
+          <img src="/media/projects/boids.webp" alt="A yellow GPU-simulated boid swarm">
+          <figcaption>A yellow GPU-simulated boid swarm</figcaption>
+        </figure>
+      
+      
+    
+    <article class="prose"><h2 id="overview">Overview</h2>
 <p>I built a real-time Boid flocking simulation accelerated with CUDA. The system simulates thousands of agents moving according to flocking rules (separation, alignment, cohesion) and renders them in real time using instanced OpenGL.</p>
-<img src="/thumbs/cuda_boid.png" alt="System Architecture Diagram" style="width: 70%; border-radius: 12px; margin: 1.0rem 0;">
+
+
+
+<figure class="article-figure">
+  <img src="/thumbs/cuda_boid.png" alt="GPU-rendered flock of yellow boids" loading="lazy" decoding="async">
+  <figcaption>GPU-rendered flock of yellow boids</figcaption>
+</figure>
+
 <hr>
 <h2 id="motivation">Motivation</h2>
 <p>I wanted to explore GPU computing and parallelization in practice, so I chose CUDA since I&rsquo;m running on an NVIDIA GPU (and, well, they don&rsquo;t exactly give you much of a choice). The Boid algorithm is simple at its core, but once you add hundreds of agents that all need to be rendered, performance becomes a real challenge. I also liked the way other boid projects looked, except most of the ones I saw were in 2D and not 3D, so I made it 3D.</p>
@@ -64,38 +140,51 @@
 <h2 id="demos">Demos</h2>
 <h3 id="gpu">GPU</h3>
 <p>20,000 boids
-<video autoplay loop muted playsinline width="100%" style="border-radius: 12px; overflow: hidden;">
-<source src="/thumbs/cuda_sim.mp4" type="video/mp4">
-Your browser does not support the video tag.
-</video></p>
+
+
+
+<figure class="article-demo">
+  <div class="demo-media">
+    
+    <video controls playsinline preload="none" aria-label="GPU boid simulation">
+      <source src="/thumbs/cuda_sim.mp4" type="video/mp4">
+      
+      <a href="/thumbs/cuda_sim.mp4">Open the demonstration video</a>
+    </video>
+  </div>
+  <figcaption>GPU boid simulation</figcaption>
+</figure>
+</p>
 <h3 id="cpu">CPU</h3>
 <p>600 boids
-<video autoplay loop muted playsinline width="100%" style="border-radius: 12px; overflow: hidden;">
-<source src="/thumbs/cpu_boid.mp4" type="video/mp4">
-Your browser does not support the video tag.
-</video></p>
+
+
+
+<figure class="article-demo">
+  <div class="demo-media">
+    
+    <video controls playsinline preload="none" aria-label="CPU boid simulation">
+      <source src="/thumbs/cpu_boid.mp4" type="video/mp4">
+      
+      <a href="/thumbs/cpu_boid.mp4">Open the demonstration video</a>
+    </video>
+  </div>
+  <figcaption>CPU boid simulation</figcaption>
+</figure>
+</p>
 <hr>
 <h2 id="reflection">Reflection</h2>
 <p>This project was one of my shorter ones, and while I&rsquo;m happy with the results, I&rsquo;m not entirely satisfied with the architecture. Switching between the GPU and CPU versions feels awkward and hacky. That happened because I started with the CPU version and tried to follow the paper&rsquo;s implementation as closely as I could. I also tied the random initialization of each Boid to a class that ended up being required everywhere. I probably could&rsquo;ve refactored that out, but it would&rsquo;ve been a lot of work for something that already works and that I don&rsquo;t plan to revisit.</p>
-<p>The CUDA version&rsquo;s logic is mostly the same, just parallelized. The main issue I ran into was with the CUDA compiler — it didn&rsquo;t like me using a simple wrapper class for 3D vectors even though it had no polymorphic behavior. I also had to enable a setting <code>set_target_properties(boid_sim PROPERTIES CUDA_SEPARABLE_COMPILATION ON)</code> that allowed linking across multiple CUDA files. I&rsquo;m guessing most people just use one large CUDA file, but I structured the project like I would a typical C++ codebase.</p>
-<p>Visually, I&rsquo;m really happy with how it turned out. Watching the Boids interact almost feels like a lava lamp with the setup I have. I definitely learned a lot about GPU programming and parallelization throughout this project. That said, I probably wouldn&rsquo;t use CUDA again unless I was being paid to — it&rsquo;s powerful, but not the most enjoyable tool to work with.</p>
+<p>The CUDA version&rsquo;s logic is mostly the same, just parallelized. The main issue I ran into was with the CUDA compiler. It didn&rsquo;t like me using a simple wrapper class for 3D vectors even though it had no polymorphic behavior. I also had to enable a setting <code>set_target_properties(boid_sim PROPERTIES CUDA_SEPARABLE_COMPILATION ON)</code> that allowed linking across multiple CUDA files. I&rsquo;m guessing most people just use one large CUDA file, but I structured the project like I would a typical C++ codebase.</p>
+<p>Visually, I&rsquo;m really happy with how it turned out. Watching the Boids interact almost feels like a lava lamp with the setup I have. I definitely learned a lot about GPU programming and parallelization throughout this project. CUDA is powerful for highly parallel workloads, but comes with complexity overhead. For this project it was worth it, but for many tasks higher-level GPU abstractions would be preferable.</p>
 <p>There&rsquo;s still plenty of room for optimization: using tetrahedrons instead of cubes, improving loading and initialization (though it only runs once), and maybe adding lighting. It could also be cool to have each Boid rotate in the direction of its velocity. Overall, I&rsquo;m happy with the visuals and ready to move on to something new.</p>
 <hr>
 <h2 id="whats-next">What&rsquo;s Next?</h2>
-<p>For CUDA itself — probably nothing. I don&rsquo;t plan to continue this project. But for GPU programming in general, definitely. Graphics programming is already a kind of GPU work, but for compute tasks, I&rsquo;d like to try out <strong>OpenCL</strong> next, especially for cross-vendor compatibility in gaming scenarios where I wouldn&rsquo;t want to write both CUDA and whatever AMD uses.</p>
+<p>For CUDA itself probably nothing. I don&rsquo;t plan to continue this project. But for GPU programming in general, definitely. Graphics programming is already a kind of GPU work, but for compute tasks, I&rsquo;d like to try out <strong>OpenCL</strong> next, especially for cross-vendor compatibility in gaming scenarios where I wouldn&rsquo;t want to write both CUDA and whatever AMD uses.</p>
 <hr>
 <h2 id="references">References</h2>
-<p><a href="https://vanhunteradams.com/Pico/Animal_Movement/Boids-algorithm.html" class="custom-link">Boids Algorithm Reference</a></p>
+<p><a href="https://vanhunteradams.com/Pico/Animal_Movement/Boids-algorithm.html">Boids Algorithm Reference</a></p>
 </article>
-   <p class="back-link"><a href="/posts/">← Back to Projects</a></p>
   </main>
-</div>
-
-     <footer class="footer">
-    <p>Thanks for reading!</p>
-  </footer>
-
 </body>
-
-<script src="/nav-bar.js"></script>
 </html>

@@ -1,0 +1,7 @@
+{{ $source := .Get "src" }}
+{{ $url := $source | relURL }}
+{{ with .Page.Resources.GetMatch $source }}{{ $url = .RelPermalink }}{{ end }}
+<figure class="article-figure">
+  <img src="{{ $url }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async">
+  {{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

@@ -1,4 +1,5 @@
 ---
+project: opengl-renderer
 title: "OpenGL Renderer"
 season: "Winter 2024 - Spring 2025"
 draft: false
@@ -13,7 +14,7 @@ weight: 6
 I built a real-time 3D renderer from scratch using OpenGL and C++. The renderer supports dynamic lighting and shadow mapping, and uses an architecture that combines an Entity-Component-System (ECS) with interface-based polymorphism.
 
 
-<img src="/thumbs/renderer.png" alt="System Architecture Diagram" style="width: 80%; border-radius: 12px; margin: 1.0rem 0;">
+{{< figure src="/thumbs/renderer.png" alt="Reflective objects and shadows rendered in OpenGL" caption="Reflective objects and shadows rendered in OpenGL" >}}
 
 ---
 
@@ -71,10 +72,7 @@ Overall, I’m very happy with how I designed the system. It allowed me to exper
 
 ##  Demo
 
-<video autoplay loop muted playsinline width="100%"  style="border-radius: 12px; overflow: hidden;">>
-  <source src="/thumbs/renderer.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+{{< demo src="/thumbs/renderer.mp4" label="OpenGL renderer demonstration" >}}
 
 ---
 
@@ -98,5 +96,5 @@ I actually built off of this project to create my **Drone Sim** project. In the 
 
 ## References
 
-<a href="https://learnopengl.com/" class="custom-link">Learn OpenGL</a>
+[Learn OpenGL](https://learnopengl.com/)
 

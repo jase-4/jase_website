@@ -1,4 +1,5 @@
 ---
+project: drone-simulation-testbed
 title: "Drone Sim"
 season: "Spring 2025 - Summer 2025"
 draft: false
@@ -13,7 +14,7 @@ weight: 2
 I built a real-time drone simulator that brings together physics, graphics, and networking. The simulator uses Bullet Physics, OpenGL, Boost.Asio, and C++ to model realistic drone dynamic. A virtual flight controller, written in Python for rapid prototyping and Ada for reliability, that connects via UDP to command the drone. The system also emulates onboard sensors, making it possible to test control logic in a realistic environment.
 
 
-<img src="/thumbs/drone_sim.png" alt="System Architecture Diagram" style="width: 80%; border-radius: 12px; margin: 1.0rem 0;">
+{{< figure src="/thumbs/drone_sim.png" alt="Rendered quadcopter in the simulation environment" caption="Rendered quadcopter in the simulation environment" >}}
 
 ---
 
@@ -32,24 +33,18 @@ I wanted to know more about drones and physics simulation as a whole. Every so o
 ---
 
 ## System Diagram
-<img src="/thumbs/drone_diagram.png" alt="System Architecture Diagram" style="width: 100%; border-radius: 12px; margin: 1.5rem 0;">
+{{< figure src="/thumbs/drone_diagram.png" alt="Simulation interfaces for physics, emulated sensors and flight control" caption="Simulation interfaces for physics, emulated sensors and flight control" >}}
 
 ---
 
 ## Demos
 ### Python
 The Python demo showcases **multi-waypoint navigation and dynamic path following**. This version was used to rapidly test complex control logic and stability under constant setpoint changes.
-<video autoplay loop muted playsinline width="100%" style="border-radius: 12px; overflow: hidden;">
-  <source src="/thumbs/drone_py.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+{{< demo src="/thumbs/drone_py.mp4" label="Simulation with the Python controller" >}}
 
 ### Ada
 The Ada demo focuses on **precise station keeping and stable hovering** at a single waypoint. This test verifies the fundamental reliability of the control system written in a safety-focused language.
-<video autoplay loop muted playsinline width="100%" style="border-radius: 12px; overflow: hidden;">
-  <source src="/thumbs/drone_ada.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+{{< demo src="/thumbs/drone_ada.mp4" label="Simulation with the Ada controller" >}}
 
 ---
 

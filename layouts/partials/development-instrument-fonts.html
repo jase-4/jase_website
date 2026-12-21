@@ -1,0 +1,14 @@
+{{- $oxanium := resources.Get "fonts/oxanium.woff2" | fingerprint -}}
+{{- $doto := resources.Get "fonts/doto.woff2" | fingerprint -}}
+<style>
+@font-face { font-family: Oxanium; src: url("{{ $oxanium.RelPermalink }}") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Doto; src: url("{{ $doto.RelPermalink }}") format("woff2"); font-weight: 600; font-display: swap; }
+:root[data-instrument-font="oxanium"] { --instrument: Oxanium, "Share Tech Mono", ui-monospace, monospace; }
+:root[data-instrument-font="doto"] { --instrument: Doto, "Share Tech Mono", ui-monospace, monospace; }
+</style>
+<script>
+try {
+  const font = localStorage.getItem("portfolio-instrument-font");
+  if (font === "oxanium" || font === "doto") document.documentElement.dataset.instrumentFont = font;
+} catch {}
+</script>

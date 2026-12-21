@@ -1,51 +1,145 @@
-<!DOCTYPE html>
-<html>
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-  <meta charset="UTF-8">
-  <title>4-DOF Robotic Arm</title>
+<!doctype html>
+<html lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-DOF Robotic Arm | Jase Branch</title>
+<meta name="description" content="From digital logic to autonomous systems.">
+<link rel="stylesheet" href="/css/development-palette.min.09d25ef821f7d305f4c172d9f0b3d9b77dd446ca6d36325818cf962be04844fb.css">
+<script id="development-palette-data" type="application/json">[{"accent":"#E3BD65","dominant":"#121314","id":"current-direction","name":"Current direction","secondary":"#EAEAE5"},{"accent":"#E3BD65","dominant":"#121518","id":"cool-industrial","name":"Cool industrial","secondary":"#46535E"},{"accent":"#E3BD65","dominant":"#131613","id":"muted-military","name":"Muted military","secondary":"#424B40"},{"accent":"#E3BD65","dominant":"#161413","id":"warm-industrial","name":"Warm industrial","secondary":"#504740"},{"accent":"#E8BD63","dominant":"#101418","id":"industrial-steel","name":"Industrial steel","secondary":"#394955"},{"accent":"#E29A70","dominant":"#111A1B","id":"oxidized-copper","name":"Oxidized copper","secondary":"#354D4C"},{"accent":"#FFCF79","dominant":"#10191D","id":"glacial-amber","name":"Glacial amber","secondary":"#31545D"},{"accent":"#65D9E8","dominant":"#10161C","id":"arctic-signal","name":"Arctic signal","secondary":"#344C5B"},{"accent":"#B8A2FF","dominant":"#14131B","id":"ultraviolet","name":"Ultraviolet","secondary":"#3C3650"},{"accent":"#D5E76C","dominant":"#141813","id":"acid-olive","name":"Acid olive","secondary":"#414B38"},{"accent":"#FF9955","dominant":"#11171E","id":"aerospace-orange","name":"Aerospace orange","secondary":"#354556"},{"accent":"#78E2B5","dominant":"#131819","id":"mineral-jade","name":"Mineral jade","secondary":"#394B50"},{"accent":"#A0B5FF","dominant":"#14161D","id":"electric-periwinkle","name":"Electric periwinkle","secondary":"#383E55"},{"accent":"#FF829E","dominant":"#181519","id":"signal-rose","name":"Signal rose","secondary":"#493A48"},{"accent":"#C8A56B","dominant":"#141516","id":"titanium-brass","name":"Titanium brass","secondary":"#454A4E"}]</script>
+<script type="module" src="/js/development-palette.min.1688b015d88a66fc77ba26a1247fdaa6cf0a26e80de6c78f479657a3075c7b86.js"></script>
 
-   <link rel="icon" type="image/png" href="/thumbs/logo.png">
 
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/icons/branch.0d5d83f9aa1a52780fa1ee849cbaf20949ed0d74785fc8db87f2bca81ecb57d7.svg">
 
-  <link rel="stylesheet" href="/post.css">
+<link rel="stylesheet" href="/css/portfolio.min.0f82c84e26523c3d45a91befbd0243bdeabee9f98646b1d0eee669166bf06c2f.css">
+
+
+<script type="module" src="/js/portfolio.95cd457662036dbf5acc1add72516fcd9dcbf989c0d8ca87329df666ee8d8775.js"></script>
 </head>
-
-
-
 <body>
- <nav class="side-button-group">
-      <a href="/" class="button-link">Home</a>
-       <a href="/posts/" class="button-link">Projects</a>
-    <a href="https://github.com/jase-4" target="_blank" class="button-link">GitHub</a>
-    <a href="https://www.linkedin.com/in/jase-branch/" target="_blank" class="button-link">LinkedIn</a>
-   
-     <a href="/resume.pdf" class="button-link">Resume</a>
-      
-  </nav>
-   
-  </nav>
-<div class="container">
-  <main>
-    <h1>4-DOF Robotic Arm</h1>
-   
-  <p class="project-season">Spring 2026</p>
-
- 
-    <a href="https://github.com/jase-4/4-DOF-Robot-Arm" target="_blank" class="github-link">View on GitHub →</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="wordmark" href="/" aria-label="Jase Branch home">JASE<svg class="branch-mark" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+     stroke-width="1.9" stroke-linecap="butt" stroke-linejoin="miter"
+     aria-hidden="true" focusable="false">
+  <path d="M2 14.5 6.5 10 10 6.6 14 1.8M4 12.5 7.7 13.1M6.5 10 5.25 5.6 2.5 3.1M10 6.6 13 7 15.1 5.8M12 4.2 11.15 1.95"/>
+</svg>
+</a>
+    <div class="header-telemetry" data-header-telemetry>
+  <div class="telemetry-clocks" hidden>
+    <div class="telemetry-clock">
+      <span class="telemetry-clock-label">Fort Worth</span>
+      <div class="telemetry-clock-value"><time data-fort-worth></time><span data-fort-worth-zone></span></div>
+    </div>
+    <div class="telemetry-clock telemetry-local">
+      <span class="telemetry-clock-label">Your local time</span>
+      <div class="telemetry-clock-value"><time data-local-time></time><span data-local-zone></span></div>
+    </div>
+  </div>
   
-    <article><hr>
-<h2 id="overview">Overview</h2>
+    
+    <div class="telemetry-activity" data-header-activity="[{&#34;short&#34;:&#34;FPGA · Camera acquisition verified&#34;,&#34;text&#34;:&#34;FPGA Camera Pipeline · Camera acquisition hardware-verified&#34;,&#34;url&#34;:&#34;/projects/fpga-camera-pipeline/&#34;},{&#34;short&#34;:&#34;PX4 · Aircraft flight-tested&#34;,&#34;text&#34;:&#34;PX4 Quadcopter · Custom aircraft flight-tested&#34;,&#34;url&#34;:&#34;/projects/px4-quadcopter/&#34;},{&#34;short&#34;:&#34;Robotic arm · Functional prototype&#34;,&#34;text&#34;:&#34;4-DOF Robotic Arm · Functional physical prototype&#34;,&#34;url&#34;:&#34;/posts/robot_arm/&#34;},{&#34;short&#34;:&#34;Fixed wing · Prototyping in progress&#34;,&#34;text&#34;:&#34;Fixed-Wing Aircraft · Design and prototyping in progress&#34;,&#34;url&#34;:&#34;/projects/fixed-wing-aircraft/&#34;}]">
+      <div class="telemetry-log">
+        <h2 class="telemetry-clock-label telemetry-log-heading">Development Log</h2>
+        <a class="telemetry-message" href="/projects/fpga-camera-pipeline/">
+          <span class="telemetry-long">FPGA Camera Pipeline · Camera acquisition hardware-verified</span>
+          <span class="telemetry-short">FPGA · Camera acquisition verified</span>
+        </a>
+      </div>
+      
+        <button class="telemetry-wave-toggle" type="button" hidden
+                aria-label="Pause development updates" title="Pause development updates">
+          <svg class="telemetry-wave" viewBox="0 0 72 20" width="72" height="20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 10H11V7H15V13H19V10H28V4H32V16H36V7H40V10H50V8H54V12H58V10H72"/>
+            <path class="telemetry-wave-sweep" d="M0 10H11V7H15V13H19V10H28V4H32V16H36V7H40V10H50V8H54V12H58V10H72"/>
+          </svg>
+        </button>
+      
+    </div>
+  
+</div>
+
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      
+        
+        <a href="/projects/" aria-current="true">Projects</a>
+      
+        
+        <a href="/notebook/">Notebook</a>
+      
+        
+        <a href="/about/">About</a>
+      
+      <a class="resume-link" href="/resume.pdf">Résumé <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+
+  
+  
+  <main id="main" class="frame article-page">
+    
+      
+      
+      <a class="back-link" href="/projects/">← All projects</a>
+      <header class="article-heading">
+        <h1 data-project-title-motion>4-DOF Robotic Arm<svg class="branch-mark branch-mark-ending" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+     stroke-width="1.9" stroke-linecap="butt" stroke-linejoin="miter"
+     aria-hidden="true" focusable="false">
+  <path d="M2 14.5 6.5 10 10 6.6 14 1.8M4 12.5 7.7 13.1M6.5 10 5.25 5.6 2.5 3.1M10 6.6 13 7 15.1 5.8M12 4.2 11.15 1.95"/>
+</svg>
+</h1>
+        <p class="article-lead">STM32 servo control, a custom power distribution PCB, and a Python host interface for a 3D-printed arm.</p>
+        <p class="article-status">Functional physical prototype · Spring 2026</p>
+        <div class="article-meta">
+          <a href="https://github.com/jase-4/4-DOF-Robot-Arm">Source code <span aria-hidden="true">↗</span></a>
+          <span>STM32 · C · Python</span>
+        </div>
+      </header>
+      
+        <figure class="article-cover">
+          <img src="/media/projects/robotic-arm.webp" alt="Robotic arm prototype with its wiring, controller and power board on a workbench">
+          <figcaption>Robotic arm prototype with its wiring, controller and power board on a workbench</figcaption>
+        </figure>
+      
+      
+        <dl class="spec-strip">
+          <div><dt>Mechanical articulation</dt><dd>4 DOF</dd></div><div><dt>Servo controller</dt><dd>STM32</dd></div><div><dt>Host communication</dt><dd>UART</dd></div>
+        </dl>
+      
+    
+    <article class="prose"><h2 id="overview">Overview</h2>
 <p>I designed and built a physical 4-DOF robotic arm from scratch, combining embedded software, PCB design, CAD, and 3D printing into a single project. The system uses an STM32 microcontroller to control four servos and a gripper, while a Python host application communicates with the arm over UART.</p>
 <p>This project was my first serious attempt at building a robotic system that could physically interact with the world. It was also my first custom PCB and one of my largest CAD projects to date.</p>
 <h3 id="demo">Demo</h3>
-<p><video autoplay loop muted playsinline width="100%"  style="border-radius: 12px; overflow: hidden;">&gt;
-<source src="/thumbs/robot.mp4" type="video/mp4">
-Your browser does not support the video tag.
-</video></p>
+
+
+
+<figure class="article-demo">
+  <div class="demo-media">
+    
+      
+      
+      
+      
+      
+      <p class="media-annotation"
+     data-annotation-placement="inline"
+     data-annotation-mobile="inline"
+     data-annotation-visibility="all"
+     data-annotation-motion="scramble" data-annotation-phrases="[&#34;Python sends pose and gripper commands over UART.&#34;]"><span class="annotation-text">The STM32 uses PWM and velocity limits to drive the servos.</span></p>
+    
+    <video controls playsinline preload="none" aria-label="Robotic arm motion and gripper demonstration">
+      <source src="/thumbs/robot.mp4" type="video/mp4">
+      
+      <a href="/thumbs/robot.mp4">Open the demonstration video</a>
+    </video>
+  </div>
+  <figcaption>Robotic arm motion and gripper demonstration</figcaption>
+</figure>
+
 <hr>
 <h2 id="motivation">Motivation</h2>
 <p>After completing several embedded projects, I wanted to build something that could actually move. Reading sensors and collecting data is interesting, but there is something different about watching code turn into physical movement.</p>
@@ -60,7 +154,6 @@ Your browser does not support the video tag.
 <li><strong>CAD &amp; Fabrication</strong> – Designed all structural components in Fusion 360 and manufactured them with a 3D printer.</li>
 <li><strong>Mechanical Design</strong> – Developed a rack-and-pinion gripper and custom servo mounting system.</li>
 </ul>
-<img src="/thumbs/robot2.jpeg" alt="System Architecture Diagram" style="width: 80%; border-radius: 12px; margin: 1.0rem 0;">
 <hr>
 <h2 id="mechanical-design--3d-printing">Mechanical Design &amp; 3D Printing</h2>
 <p>One of the main design constraints was using a collection of inexpensive 9g servos that I had purchased years ago when I first started learning embedded programming.</p>
@@ -73,7 +166,14 @@ Your browser does not support the video tag.
 <p>The rack-and-pinion mechanism looked simple enough on paper, but getting the racks, gears, and servo aligned correctly required several redesigns. Looking back, many of these issues could have been caught much earlier if I had made better use of CAD assemblies.</p>
 <p>One memorable issue involved the racks being roughly 1 mm too short, preventing them from properly meshing with the gears. After adjusting the design and printing new parts, there was still a small amount of play in the system. The final solution was admittedly not very elegant: a tiny folded piece of a gum wrapper used as a shim.</p>
 <p>Despite the challenges, I am very happy with how the final gripper and overall arm turned out.</p>
-<img src="/thumbs/fusion.png" alt="System Architecture Diagram" style="width: 70%; border-radius: 12px; margin: 1.0rem 0;">
+
+
+
+<figure class="article-figure">
+  <img src="/thumbs/fusion.png" alt="Fusion 360 assembly of the 3D-printed arm" loading="lazy" decoding="async">
+  <figcaption>Fusion 360 assembly of the 3D-printed arm</figcaption>
+</figure>
+
 <hr>
 <h2 id="pcb-design">PCB Design</h2>
 <p>The custom PCB was not part of the original plan.</p>
@@ -84,10 +184,38 @@ Your browser does not support the video tag.
 <p>I was impatient enough to pay extra for expedited shipping, which only increased the pressure. After spending several days refreshing the tracking page, the package finally arrived and it was time for the moment every PCB designer knows: plugging it in and hoping nothing catches fire.</p>
 <p>Fortunately, the board worked on the first revision.</p>
 <p>The design also gave me an opportunity to apply concepts I had been learning about electronics design, including decoupling capacitors, power distribution, and copper pours. Prior to this project, I mostly thought of PCBs as collections of traces. Learning about power planes and their role in current distribution and noise reduction was a useful introduction to more advanced PCB design concepts.</p>
-<img src="/thumbs/schematic.png" alt="System Architecture Diagram" style="width: 33%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/layout.png" alt="System Architecture Diagram" style="width: 33%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/3Dboard.png" alt="System Architecture Diagram" style="width: 33%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/board.jpeg" alt="System Architecture Diagram" style="width: 60%; border-radius: 12px; margin: 1.0rem 0;">
+<p>
+
+
+<figure class="article-figure">
+  <img src="/thumbs/schematic.png" alt="Electrical schematic of the servo power distribution PCB" loading="lazy" decoding="async">
+  <figcaption>Electrical schematic of the servo power distribution PCB</figcaption>
+</figure>
+
+
+
+
+<figure class="article-figure">
+  <img src="/thumbs/layout.png" alt="Copper and component layout of the servo power PCB" loading="lazy" decoding="async">
+  <figcaption>Copper and component layout of the servo power PCB</figcaption>
+</figure>
+
+
+
+
+<figure class="article-figure">
+  <img src="/thumbs/3Dboard.png" alt="3D render of the servo power board" loading="lazy" decoding="async">
+  <figcaption>3D render of the servo power board</figcaption>
+</figure>
+
+
+
+
+<figure class="article-figure">
+  <img src="/thumbs/board.jpeg" alt="Assembled servo power distribution board" loading="lazy" decoding="async">
+  <figcaption>Assembled servo power distribution board</figcaption>
+</figure>
+</p>
 <hr>
 <h2 id="software--controls">Software &amp; Controls</h2>
 <p>The software side of the project was where I felt the most comfortable.</p>
@@ -106,20 +234,47 @@ Your browser does not support the video tag.
 <h2 id="whats-next">What&rsquo;s Next?</h2>
 <p>My next major project will be building a custom drone.</p>
 <p>The exact scope is still evolving. It may end up being a relatively straightforward manually piloted aircraft, an FPV platform, or something with autonomous capabilities.</p>
-<img src="/thumbs/pic1.jpeg" alt="System Architecture Diagram" style="width: 40%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/pic2.jpeg" alt="System Architecture Diagram" style="width: 50%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/pic3.jpeg" alt="System Architecture Diagram" style="width: 40%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/pic4.jpeg" alt="System Architecture Diagram" style="width: 50%; border-radius: 12px; margin: 1.0rem 0;">
-<img src="/thumbs/pic5.jpeg" alt="System Architecture Diagram" style="width: 50%; border-radius: 12px; margin: 1.0rem 0;"></article>
-   <p class="back-link"><a href="/posts/">← Back to Projects</a></p>
+<p>
+
+
+<figure class="article-figure">
+  <img src="/thumbs/pic1.jpeg" alt="Robotic arm base with external wiring" loading="lazy" decoding="async">
+  <figcaption>Robotic arm base with external wiring</figcaption>
+</figure>
+
+
+
+
+<figure class="article-figure">
+  <img src="/thumbs/pic2.jpeg" alt="Top-down view of the arm and electronics" loading="lazy" decoding="async">
+  <figcaption>Top-down view of the arm and electronics</figcaption>
+</figure>
+
+
+
+
+<figure class="article-figure">
+  <img src="/thumbs/pic3.jpeg" alt="Printed base enclosure with the power board installed" loading="lazy" decoding="async">
+  <figcaption>Printed base enclosure with the power board installed</figcaption>
+</figure>
+
+
+
+
+<figure class="article-figure">
+  <img src="/thumbs/pic4.jpeg" alt="Printed arm parts before assembly" loading="lazy" decoding="async">
+  <figcaption>Printed arm parts before assembly</figcaption>
+</figure>
+
+
+
+
+<figure class="article-figure">
+  <img src="/thumbs/pic5.jpeg" alt="Robotic arm prototype and workbench wiring" loading="lazy" decoding="async">
+  <figcaption>Robotic arm prototype and workbench wiring</figcaption>
+</figure>
+</p>
+</article>
   </main>
-</div>
-
-     <footer class="footer">
-    <p>Thanks for reading!</p>
-  </footer>
-
 </body>
-
-<script src="/nav-bar.js"></script>
 </html>

@@ -1,0 +1,134 @@
+fpga-camera-pipeline:
+  title: FPGA Camera Pipeline
+  summary: Hardware camera acquisition and FPGA-based image processing in development.
+  technologies: [SystemVerilog, ECP5]
+  domain: Digital design
+  status: Camera acquisition hardware-verified
+  article: /projects/fpga-camera-pipeline/
+  developmentPlaceholder:
+    sourceProject: embedded-sensor-network
+  placement: featured
+  order: 1
+px4-quadcopter:
+  title: PX4 Quadcopter
+  summary: Custom quadcopter airframe and PX4 flight-system integration.
+  technologies: [PX4, STM32H7, C++]
+  domain: Flight software
+  status: Custom aircraft flight-tested
+  article: /projects/px4-quadcopter/
+  developmentPlaceholder:
+    sourceProject: drone-simulation-testbed
+  placement: featured
+  order: 2
+robotic-arm:
+  title: 4-DOF Robotic Arm
+  summary: STM32 servo control, a custom power distribution PCB, and a Python host interface for a 3D-printed arm.
+  technologies: [STM32, C, Python]
+  domain: Robotics & controls
+  status: Functional physical prototype
+  placement: featured
+  order: 3
+  article: /posts/robot_arm/
+  repository: https://github.com/jase-4/4-DOF-Robot-Arm
+  cover: /media/projects/robotic-arm.webp
+  preview: /media/hero/arm.mp4
+  previewAnnotation:
+    text: Python sends pose and gripper commands over UART.
+    motion: handoff
+    handoff: UART · STM32 · PWM
+    phrases:
+      - The STM32 uses velocity-limited PWM servo control.
+    placement: top-start
+  facts:
+    - value: 4 DOF
+      label: Mechanical articulation
+    - value: STM32
+      label: Servo controller
+    - value: UART
+      label: Host communication
+  coverAlt: Robotic arm prototype with its wiring, controller and power board on a workbench
+fixed-wing-aircraft:
+  title: Fixed-Wing Aircraft
+  summary: Parametric aircraft design and aerodynamic evaluation.
+  technologies: [Rust, flow5, CAD]
+  domain: Aircraft design
+  status: Design and prototyping in progress
+  article: /projects/fixed-wing-aircraft/
+  developmentPlaceholder:
+    sourceProject: opengl-renderer
+  placement: featured
+  order: 4
+px4-companion-computer:
+  title: PX4 Companion Computer
+  summary: C++ companion software for PX4 telemetry and diagnostics on embedded Linux.
+  technologies: [C++, Linux, MAVSDK]
+  domain: Embedded Linux
+  status: Initial software and SITL integration demonstrated
+  placement: emerging
+  related: [px4-quadcopter]
+embedded-sensor-network:
+  title: Embedded Distributed Sensor Network
+  summary: Multi-node CAN architecture for embedded sensor data.
+  technologies: [STM32, ESP32, Rust, C++]
+  domain: Embedded communications
+  status: Earlier prototype with limited integrated verification
+  placement: archive
+  cover: /media/projects/sensor-network.webp
+  coverAlt: Wired STM32 and ESP32 development boards on a bench
+  preview: /media/hero/sensors.mp4
+  previewAnnotation:
+    text: CAN link uses MCP2515 controllers and TJA1050 transceivers.
+    phrases:
+      - An ESP32 bridges processed data to a Python server over Wi-Fi.
+    placement: top-start
+  article: /posts/distrib_embed/
+  repository: https://github.com/jase-4/embedded-sensor-network
+drone-simulation-testbed:
+  title: Drone Simulation Testbed
+  summary: Synthetic sensor models and networked control interfaces in a graphics and physics testbed.
+  technologies: [C++, Ada, Bullet, OpenGL]
+  domain: Simulation
+  status: Earlier simulation framework with limited flight-model validation
+  placement: archive
+  cover: /media/projects/drone-sim.webp
+  coverAlt: Rendered quadcopter in the simulation testbed
+  preview: /media/hero/simulation.mp4
+  previewAnnotation:
+    text: Virtual controllers send commands over UDP.
+    placement: top-end
+  article: /posts/drone_sim/
+  repository: https://github.com/jase-4/drone-sim
+ros2-navigation-benchmark:
+  title: ROS2 Navigation Benchmark
+  summary: Parallel navigation trials and metric collection in a simulated environment.
+  technologies: [ROS2, Nav2, Gazebo, Docker]
+  domain: Robotics testing
+  status: Earlier simulation benchmark
+  placement: archive
+  cover: /media/projects/ros2.webp
+  coverAlt: Gazebo simulation environment used for navigation trials
+  article: /posts/ros2_docker/
+  repository: https://github.com/jase-4/Docker-ROS2-Benchmarking-Framework
+cuda-boid-simulation:
+  title: CUDA Boid Simulation
+  summary: CPU and GPU performance comparisons for a flocking simulation.
+  technologies: [CUDA, C++, OpenGL]
+  domain: GPU computing
+  status: Earlier software experiment
+  placement: archive
+  cover: /media/projects/boids.webp
+  coverAlt: A yellow GPU-simulated boid swarm
+  article: /posts/cuda_boid_sim/
+  repository: https://github.com/jase-4/boid-sim
+opengl-renderer:
+  title: OpenGL Renderer
+  summary: A C++ renderer with an entity component system and shadow mapping.
+  technologies: [OpenGL, C++]
+  domain: Graphics
+  status: Earlier software project
+  placement: archive
+  cover: /media/projects/renderer.webp
+  coverAlt: Reflective objects and shadows in the OpenGL renderer
+  preview: /media/hero/renderer.mp4
+  article: /posts/renderer/
+  repository: https://github.com/jase-4/branch-renderer

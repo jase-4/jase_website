@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  {{ partial "portfolio-head.html" . }}
+  {{ $style := resources.Get "css/motion-playground.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ $script := resources.Get "js/motion-playground.js" | js.Build (dict "targetPath" "js/motion-playground.js" "minify" true) | fingerprint }}
+  <script type="module" src="{{ $script.RelPermalink }}"></script>
+</head>
+<body>
+  {{ partial "portfolio-header.html" . }}
+  <main id="main" class="frame motion-lab" data-motion-lab>
+    <header class="lab-intro">
+      <p class="eyebrow">Development preview</p>
+      <h1>Motion playground{{- partial "branch-mark.html" (dict "ending" true) -}}</h1>
+      <p>Compare single transitions and quieter interaction states using portfolio type and media.</p>
+    </header>
+
+    <section class="lab-instrument" aria-labelledby="lab-instrument-heading">
+      <h2 id="lab-instrument-heading">Instrumentation type</h2>
+      <label for="lab-instrument-font">Typeface</label>
+      <select id="lab-instrument-font" data-instrument-select>
+        <option value="share-tech-mono">Share Tech Mono</option>
+        <option value="oxanium">Oxanium</option>
+        <option value="doto">Doto</option>
+      </select>
+      <button type="button" data-instrument-replay>Replay scramble</button>
+      <p class="lab-instrument-sample" data-instrument-sample>FPGA IMAGE PIPELINES · 23:48:05 CST · A0F9 +×·#=/:1</p>
+    </section>
+
+    <div class="lab-workspace">
+      <section class="lab-study" aria-labelledby="lab-effect-heading">
+        <div class="lab-study-header">
+          <h2 id="lab-effect-heading">Pixel dither reveal</h2>
+          <span class="lab-category" data-category>Signature study</span>
+        </div>
+        <div class="lab-stage" data-stage
+             data-first-poster="{{ "/media/hero/arm.webp" | relURL }}"
+             data-second-poster="{{ "/media/hero/renderer.webp" | relURL }}"
+             data-first-video="{{ "/media/hero/arm-long.mp4" | relURL }}"
+             data-second-video="{{ "/media/hero/renderer.mp4" | relURL }}">
+          <canvas aria-hidden="true"></canvas>
+          <div class="lab-grade-comparison" data-grade-comparison data-footage-look="{{ site.Data.montageLook | jsonify }}" hidden>
+            {{ range slice "Source" "Montage treatment" }}
+              <figure class="lab-grade-pane">
+                <div class="footage-look">
+                  <img class="footage-source" alt="">
+                  <video class="footage-source" muted playsinline preload="none" hidden aria-hidden="true"></video>
+                </div>
+                <figcaption>{{ . }}</figcaption>
+              </figure>
+            {{ end }}
+          </div>
+          <button class="lab-texture-surface" type="button" data-texture-surface hidden>
+            <span class="sr-only">Assemble the hybrid texture</span>
+          </button>
+          <p class="lab-demo-type" aria-hidden="true" hidden>Signal acquired</p>
+          <div class="lab-hover-study" hidden>
+            <ul class="project-list project-rows">
+              <li><a href="{{ "/posts/robot_arm/" | relURL }}"><strong>4-DOF Robotic Arm</strong><span class="project-tech">STM32 · C · Python</span><span aria-hidden="true">→</span></a></li>
+              <li><a href="{{ "/posts/distrib_embed/" | relURL }}"><strong>Embedded Sensor Network</strong><span class="project-tech">ESP32 · CAN</span><span aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+          <p class="sr-only" data-stage-description>Signal acquired</p>
+        </div>
+        <p class="lab-description" data-description>Ordered pixels uncover the letters inside their silhouette.</p>
+        <p class="lab-status" data-status role="status"></p>
+      </section>
+
+      <aside class="lab-controls" aria-label="Experiment controls">
+        <form data-controls>
+          <label for="lab-effect">Effect</label>
+          <select id="lab-effect" name="effect">
+            <optgroup label="Experimental signature transitions">
+              <option value="dither">Pixel dither reveal</option>
+              <option value="halftone">Halftone text reveal</option>
+              <option value="decode">Symbol decode</option>
+              <option value="analog">Analog line distortion</option>
+              <option value="symbols">Technical symbol handoff</option>
+              <option value="image">Image transition</option>
+              <option value="video">Video transition</option>
+            </optgroup>
+            <optgroup label="Footage treatment">
+              <option value="look">Montage grade and signal texture</option>
+            </optgroup>
+            <optgroup label="Everyday interaction feedback">
+              <option value="hybrid">Hybrid pixel and glyph texture</option>
+              <option value="hybrid-row">Hybrid texture on project rows</option>
+              <option value="hover">Dithered project rows</option>
+              <option value="edge">Digital edge corruption</option>
+            </optgroup>
+            <optgroup label="Retained signature">
+              <option value="scramble">Character scrambling</option>
+            </optgroup>
+          </select>
+          <label for="lab-duration">Duration <output for="lab-duration" data-duration>1600 ms</output></label>
+          <input type="range" id="lab-duration" name="duration" min="1500" max="3200" step="20" value="1600">
+          <div data-strength-control>
+            <label for="lab-strength">Strength <output for="lab-strength" data-strength>90%</output></label>
+            <input type="range" id="lab-strength" name="strength" min="0" max="100" value="90">
+          </div>
+          <div data-texture-controls hidden>
+            <label for="lab-glyph-ratio">Glyph ratio <output for="lab-glyph-ratio" data-glyph-ratio>22%</output></label>
+            <input type="range" id="lab-glyph-ratio" name="glyphRatio" min="0" max="85" value="22">
+            <label for="lab-pixel-density">Pixel density <output for="lab-pixel-density" data-pixel-density>27%</output></label>
+            <input type="range" id="lab-pixel-density" name="density" min="3" max="70" value="27">
+            <label for="lab-clustering">Clustering <output for="lab-clustering" data-clustering>74%</output></label>
+            <input type="range" id="lab-clustering" name="clustering" min="0" max="100" value="74">
+            <label for="lab-opacity">Opacity <output for="lab-opacity" data-opacity>70%</output></label>
+            <input type="range" id="lab-opacity" name="opacity" min="5" max="100" value="70">
+          </div>
+          <div data-cell-control>
+            <label for="lab-cell">Cell size <output for="lab-cell" data-cell>2 px</output></label>
+            <input type="range" id="lab-cell" name="cell" min="2" max="14" value="2">
+          </div>
+          <div data-pattern-control hidden>
+            <label for="lab-pattern">Media pattern</label>
+            <select id="lab-pattern" name="pattern">
+              <option value="dither">Ordered dither</option>
+              <option value="halftone">Halftone dots</option>
+            </select>
+          </div>
+          <div data-grade-controls hidden>
+            <label for="lab-grade-clip">Montage clip</label>
+            <select id="lab-grade-clip" name="gradeClip">
+              {{ range $index, $clip := (partial "montage-clips.html" . | default site.Data.montage) }}
+                <option value="{{ $index }}" data-poster="{{ .poster | relURL }}" data-video="{{ .video | relURL }}" data-mobile-poster="{{ with .mobilePoster }}{{ . | relURL }}{{ end }}" data-mobile-video="{{ with .mobileVideo }}{{ . | relURL }}{{ end }}" data-position="{{ .position }}" data-mobile-position="{{ .mobilePosition }}" data-footage-look="{{ .look | default dict | jsonify }}">{{ .label }}</option>
+              {{ end }}
+            </select>
+            <fieldset>
+              <legend>Color grade</legend>
+              <label class="lab-check"><input type="checkbox" name="gradeEnabled" checked> Apply grade</label>
+              <label for="lab-saturation">Saturation <output data-grade-value="saturation"></output></label>
+              <input id="lab-saturation" type="range" name="saturation" min="68" max="105" step="1">
+              <label for="lab-brightness">Brightness <output data-grade-value="brightness"></output></label>
+              <input id="lab-brightness" type="range" name="brightness" min="86" max="105" step="1">
+            </fieldset>
+            <fieldset>
+              <legend>Digital texture</legend>
+              <label class="lab-check"><input type="checkbox" name="textureEnabled"> Apply texture</label>
+              <label for="lab-scanline">Scanline opacity <output data-grade-value="scanlineOpacity"></output></label>
+              <input id="lab-scanline" type="range" name="scanlineOpacity" min="0" max="6.5" step=".1">
+              <label for="lab-noise">Noise opacity <output data-grade-value="noiseOpacity"></output></label>
+              <input id="lab-noise" type="range" name="noiseOpacity" min="0" max="5" step=".1">
+            </fieldset>
+            <fieldset>
+              <legend>Transition patch</legend>
+              <label class="lab-check"><input type="checkbox" name="distortionEnabled"> Distort on replay</label>
+              <label for="lab-distortion">Horizontal shift <output data-grade-value="distortionStrength"></output></label>
+              <input id="lab-distortion" type="range" name="distortionStrength" min="0" max="1.2" step=".1">
+              <label for="lab-patch-time">Patch duration <output data-grade-value="distortionDuration"></output></label>
+              <input id="lab-patch-time" type="range" name="distortionDuration" min="60" max="220" step="10">
+            </fieldset>
+          </div>
+          <div class="lab-actions">
+            <button class="primary-link" type="submit" data-replay>Replay <span aria-hidden="true">↻</span></button>
+            <button class="lab-reset" type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <p class="lab-instruction">Select an effect, adjust its parameters, then replay. The video study runs once and stops on the last frame.</p>
+      </aside>
+    </div>
+    <noscript><p>Enable JavaScript to run motion studies.</p></noscript>
+  </main>
+</body>
+</html>
